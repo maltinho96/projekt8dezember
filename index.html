@@ -136,6 +136,17 @@
   .path:disabled{opacity:.55;cursor:not-allowed;transform:none;background:#faf9f6}
   .path:disabled:hover{border-color:var(--line);background:#faf9f6}
   #s-zeit .paths{margin-top:18px}
+  /* Antwort-Symbole + ~ − */
+  .answers button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 10px}
+  .answers .sym{font-size:2.1rem;line-height:1;font-weight:800}
+  .answers .lbl{font-size:.8rem;font-weight:600;color:var(--muted)}
+  .answers .ja .sym{color:var(--green)}
+  .answers .teils .sym{color:var(--sun)}
+  .answers .nein .sym{color:#b4505a}
+  .answers .ja:hover{border-color:var(--green);background:var(--green-soft)}
+  .answers .teils:hover{border-color:var(--sun);background:var(--sun-soft)}
+  .answers .nein:hover{border-color:#b4505a;background:#fbecee}
+  @media (max-width:640px){.answers{grid-template-columns:repeat(3,1fr)!important}.answers .lbl{font-size:.72rem}}
 </style>
 </head>
 <body>
@@ -194,9 +205,9 @@
         <p class="small muted" id="nr"></p>
         <p class="thesis" id="these"></p>
         <div class="answers">
-          <button onclick="antworte(1)">Das bin ich</button>
-          <button onclick="antworte(0.5)">Ein bisschen</button>
-          <button onclick="antworte(0)">Eher nicht</button>
+          <button class="ja" onclick="antworte(1)" aria-label="Das bin ich" title="Das bin ich"><span class="sym">+</span><span class="lbl">Das bin ich</span></button>
+          <button class="teils" onclick="antworte(0.5)" aria-label="Ein bisschen" title="Ein bisschen"><span class="sym">~</span><span class="lbl">Ein bisschen</span></button>
+          <button class="nein" onclick="antworte(0)" aria-label="Eher nicht" title="Eher nicht"><span class="sym">−</span><span class="lbl">Eher nicht</span></button>
         </div>
         <div class="row">
           <button class="btn ghost" onclick="zurueck()">Zurück</button>
@@ -224,9 +235,9 @@
         <p class="thesis">Könntest du dir auch vorstellen, in einer Partei mitzumachen?</p>
         <p class="muted small">Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv, da macht schon eine Person mehr einen Unterschied. Das geht auch zusätzlich zu einer Organisation.</p>
         <div class="answers">
-          <button onclick="parteiAntwort('ja')">Ja, gern</button>
-          <button onclick="parteiAntwort('vielleicht')">Vielleicht</button>
-          <button onclick="parteiAntwort('nein')">Eher nicht</button>
+          <button class="ja" onclick="parteiAntwort('ja')" aria-label="Ja, gern" title="Ja, gern"><span class="sym">+</span><span class="lbl">Ja, gern</span></button>
+          <button class="teils" onclick="parteiAntwort('vielleicht')" aria-label="Vielleicht" title="Vielleicht"><span class="sym">~</span><span class="lbl">Vielleicht</span></button>
+          <button class="nein" onclick="parteiAntwort('nein')" aria-label="Eher nicht" title="Eher nicht"><span class="sym">−</span><span class="lbl">Eher nicht</span></button>
         </div>
         <div class="row"><button class="btn ghost" onclick="go('s-zeit')">Zurück</button></div>
       </div>
