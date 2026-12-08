@@ -3,420 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>projekt8dezember – Dein erster Schritt</title>
-<meta name="description" content="Du musst kein Experte sein. Finde in einer Minute deinen ersten Schritt, mitzumachen.">
+<title>projekt8dezember – Was wäre die Welt ohne sie?</title>
+<meta name="description" content="Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in einer Minute heraus, wo du mitmachen kannst.">
+<meta property="og:title" content="projekt8dezember – Was wäre die Welt ohne sie?">
+<meta property="og:description" content="Finde in einer Minute heraus, wo du mitmachen kannst.">
 <style>
   :root{
-    --bg:#f5f3ee; --card:#ffffff; --ink:#1b2230; --muted:#5d6678;
-    --accent:#2b6e5c; --accent-2:#e9a23b; --accent-soft:#e6f1ed; --line:#e2e5ec; --warm:#fff7e6;
-    --radius:18px; --shadow:0 10px 30px rgba(20,30,40,.08);
+    --night:#121a2f; --night-2:#1d2a4a; --paper:#f6f3ec; --card:#ffffff;
+    --ink:#1b2130; --muted:#5f6779; --line:#e4e1d8;
+    --sun:#f2a541; --sun-soft:#fdf1dc; --green:#2a7f62; --green-soft:#e3f1eb;
+    --radius:20px; --shadow:0 12px 32px rgba(18,26,47,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:720px;margin:0 auto}
 
-  /* Hero */
-  .hero{background:linear-gradient(135deg,#2b6e5c 0%,#3f8c76 55%,#e9a23b 140%);color:#fff;padding:56px 20px 88px;text-align:center;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
-  .brand{font-weight:700;letter-spacing:.02em;font-size:1rem;opacity:.9}
-  .hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.5rem auto .6rem;max-width:720px}
-  .hero p.lead{font-size:1.15rem;max-width:620px;margin:0 auto;opacity:.95}
-  .cta{display:inline-block;margin-top:24px;background:#fff;color:var(--accent);padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.15)}
-  .cta:hover{transform:translateY(-1px)}
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(120% 90% at 80% 0%,#2b3c66 0%,var(--night) 60%);color:#fff;padding:28px 0 96px;position:relative;overflow:hidden}
+  .hero .glow{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.35),rgba(242,165,65,0) 70%);pointer-events:none}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;opacity:.85}
+  .logo{font-weight:800;letter-spacing:.02em}
+  .date{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.1;margin:56px 0 20px;max-width:820px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--sun)}
+  .hero .lead{font-size:clamp(1.05rem,2.2vw,1.2rem);max-width:640px;opacity:.92;margin:0}
+  .news{margin-top:28px;max-width:640px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;font-size:.97rem}
+  .news strong{color:var(--sun)}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .btn.sun{background:var(--sun);color:var(--night)}
+  .btn.line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+  .btn.green{background:var(--green);color:#fff}
+  .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--paper);clip-path:ellipse(75% 100% at 50% 100%)}
 
-  main{max-width:720px;margin:-44px auto 0;padding:0 16px 72px;position:relative}
-  section.block{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 26px;margin-top:22px}
-  section.hidden{display:none}
-  h2{margin:0 0 .6rem;font-size:1.45rem;line-height:1.3}
-  h3{margin:1.2rem 0 .3rem;font-size:1.05rem}
-  p{margin:.55rem 0}
-  .small{font-size:.9rem;color:var(--muted)}
-  .eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700;margin:0 0 .3rem}
+  /* ---------- Abschnitte ---------- */
+  section.page{padding:64px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:var(--green);margin:0 0 8px}
+  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+  h3{margin:0 0 6px;font-size:1.12rem;line-height:1.35}
+  p{margin:.5rem 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
 
-  /* Welt-Abschnitt */
-  .world p{font-size:1.02rem}
-  .world .quote{font-size:1.2rem;font-weight:600;color:var(--accent);border-left:4px solid var(--accent-2);padding:4px 0 4px 16px;margin:18px 0}
-  .people{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .people span{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+  /* ---------- Welt ohne / mit ---------- */
+  .switch{display:inline-flex;background:#e9e5da;border-radius:999px;padding:5px;margin:22px 0 28px;position:relative}
+  .switch button{border:0;background:transparent;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.98rem;color:var(--muted);cursor:pointer;position:relative;z-index:1;transition:color .25s}
+  .switch button[aria-pressed="true"]{color:#fff}
+  .switch .pill{position:absolute;top:5px;bottom:5px;left:5px;width:0;border-radius:999px;background:var(--night);transition:all .35s cubic-bezier(.4,.2,.2,1)}
+  body.mit .switch .pill{background:var(--green)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:filter .5s, transform .2s;border-top:5px solid #b9b6ad}
+  body:not(.mit) .card{filter:grayscale(1) contrast(.92)}
+  body.mit .card{border-top-color:var(--c)}
+  .card .head{display:flex;gap:12px;align-items:center}
+  .card .ico{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:color-mix(in srgb,var(--c) 15%,#fff)}
+  .card .org{font-size:.82rem;font-weight:800;color:var(--c);letter-spacing:.02em;text-transform:uppercase}
+  .card .ohne,.card .mit{margin:0}
+  .card .ohne{font-size:1.06rem;font-weight:600;color:#4a4f5c}
+  .card .mit{display:none}
+  body.mit .card .ohne{display:none}
+  body.mit .card .mit{display:block}
+  .card .fact{margin-top:auto;font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+  .card .fact a{font-weight:600}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-  /* Wege */
-  .paths{display:grid;gap:14px;margin-top:18px}
-  .path{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;font-family:inherit;color:var(--ink);transition:all .15s}
-  .path:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
-  .path .ico{flex:0 0 46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-  .path strong{display:block;font-size:1.05rem}
-  .path span.desc{color:var(--muted);font-size:.93rem}
+  .callout{background:var(--night);color:#fff;border-radius:var(--radius);padding:34px 30px;margin-top:48px;display:grid;gap:10px}
+  .callout h2{color:#fff}
+  .callout p{opacity:.92;max-width:680px}
+  .callout .actions{margin-top:12px}
 
-  /* Quiz */
-  .progress{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
-  .progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .35s}
-  .thesis{font-size:1.35rem;font-weight:700;margin:.6rem 0 0;line-height:1.4}
+  /* ---------- Mitmach-Bereich ---------- */
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 30px}
+  .step.hidden{display:none}
+  .paths{display:grid;gap:14px;margin-top:20px}
+  .path{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+  .path:hover{border-color:var(--green);background:var(--green-soft);transform:translateY(-1px)}
+  .path .ico{flex:0 0 48px;height:48px;border-radius:14px;background:var(--sun-soft);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+  .path strong{display:block;font-size:1.06rem}
+  .path .desc{color:var(--muted);font-size:.93rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+
+  .progress{height:10px;background:#ece8de;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--green),var(--sun));width:0;transition:width .35s}
+  .thesis{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:700;line-height:1.4;margin:10px 0 0;min-height:3.2em}
   .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-  .answers button{padding:16px 8px;border:2px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-size:.98rem;color:var(--ink);font-family:inherit;font-weight:600;transition:all .15s}
-  .answers button:hover{border-color:var(--accent);background:var(--accent-soft)}
-  .answers button .sub{display:block;font-weight:400;font-size:.8rem;color:var(--muted);margin-top:2px}
+  .answers button{padding:16px 8px;border:2px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-size:1rem;font-weight:700;color:var(--ink);transition:all .15s}
+  .answers button:hover{border-color:var(--green);background:var(--green-soft)}
 
-  /* Buttons */
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;justify-content:space-between;align-items:center}
-  .btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font-size:1rem;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-family:inherit;transition:filter .15s}
-  .btn:hover{filter:brightness(1.07)}
-  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;justify-content:space-between;align-items:center}
+  .match{border:2px solid var(--c,var(--green));border-radius:18px;padding:22px;margin:18px 0 10px}
+  .badge{display:inline-block;background:var(--c,var(--green));color:#fff;padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em}
+  .match h3{font-size:1.4rem;margin:10px 0 4px}
+  .hint{background:var(--sun-soft);border-radius:14px;padding:14px 16px;margin-top:18px;font-size:.95rem}
+  .note{background:var(--green-soft);border-radius:14px;padding:14px 16px;margin-top:18px;font-size:.95rem}
 
-  /* Info-Boxen */
-  .info{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin-top:20px;font-size:.96rem}
-  .warm{background:var(--warm);border-radius:14px;padding:16px 18px;margin-top:20px;font-size:.96rem}
-  .kosten{font-size:.92rem;color:var(--muted);margin-top:18px}
-
-  /* Ergebnis */
-  .match{border:2px solid var(--accent);border-radius:16px;padding:20px 22px;margin:16px 0;background:#fff}
-  .badge{display:inline-block;background:var(--accent);color:#fff;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.02em}
-  .alt{font-size:.95rem;color:var(--muted)}
-
-  /* Parteien */
-  ul.links{padding:0;list-style:none;margin:12px 0}
-  ul.links li{padding:12px 4px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  ul.links li:last-child{border-bottom:0}
-
-  /* Formular */
   label{display:block;margin-top:16px;font-weight:700}
-  input{width:100%;padding:12px;border:1px solid #c7ccd6;border-radius:12px;font:inherit;margin-top:6px;background:#fff}
-  input:focus{outline:2px solid var(--accent);border-color:transparent}
-  .mailto{background:#f7f8fa;border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--muted);margin-top:14px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfcabd;border-radius:12px;font:inherit;margin-top:6px;background:#fff;color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .recipient{background:#f4f2ec;border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin-top:16px}
 
-  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px;padding:0 16px}
+  /* ---------- Footer ---------- */
+  footer{background:var(--night);color:rgba(255,255,255,.8);padding:48px 0;margin-top:40px;font-size:.9rem}
+  footer h4{color:#fff;margin:0 0 10px}
+  footer a{color:var(--sun)}
+  footer ul{padding-left:18px;margin:8px 0 22px}
+  footer li{margin:4px 0}
 
-  @media (max-width:520px){
-    .answers{grid-template-columns:1fr}
-    section.block{padding:26px 20px}
-    .hero{padding:44px 18px 80px}
+  @media (max-width:640px){
+    .answers,.two{grid-template-columns:1fr}
+    .panel,.callout{padding:26px 20px}
+    .hero h1{margin-top:40px}
+    .switch button{padding:10px 14px;font-size:.92rem}
   }
 </style>
 </head>
 <body>
 
+<!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="brand">projekt8dezember</div>
-  <h1>Die Welt wird von Menschen getragen, die einfach anfangen.</h1>
-  <p class="lead">Du musst kein Experte sein und nichts Großes planen. Ein erster, kleiner Schritt reicht.</p>
-  <a class="cta" href="#wege">Mein erster Schritt</a>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="logo">projekt8dezember</span>
+      <span class="date">8. Dezember 2026</span>
+    </div>
+    <h1>Was wäre die Welt ohne all die Menschen, die <em>Gutes tun</em>?</h1>
+    <p class="lead">Menschen, die nachfragen, nachrechnen, aufklären und dranbleiben. Meistens sieht man sie nicht. Aber ohne sie sähe unser Land anders aus.</p>
+    <div class="news">
+      <strong>Heute</strong> hat der Landtag von Sachsen-Anhalt Ulrich Siegmund zum Ministerpräsidenten gewählt. Er ist der erste Ministerpräsident der AfD. Den Landesverband der Partei stuft der Verfassungsschutz Sachsen-Anhalt als gesichert rechtsextremistisch ein.<br><br>
+      So ein Tag kann sich lähmend anfühlen. Vielleicht denkst du: Was soll ich da schon ausrichten? Mehr, als du glaubst.
+    </div>
+    <div class="actions">
+      <a class="btn sun" href="#welt">Zeig mir, was Menschen bewirken</a>
+      <a class="btn line" href="#mitmachen">Direkt zum Mitmachen</a>
+    </div>
+  </div>
+  <div class="wave"></div>
 </header>
 
 <main>
 
-  <!-- START -->
-  <section id="start" class="block">
-    <div class="world">
-      <p class="eyebrow">Ein Gedanke vorab</p>
-      <h2>Was wäre die Welt ohne all die Menschen, die gutes tun?</h2>
-      <p>Die Nachbarin, die für den Kinderspielplatz Unterschriften sammelt. Der Mann, der im Verein die Kasse führt. Die Frau, die bei einer Initiative Briefe schreibt, weil ihr etwas nicht egal ist. Die meisten von ihnen sind nicht berühmt und haben keine besonderen Fähigkeiten. Sie haben einfach angefangen.</p>
-      <p class="quote">Wenn du dich gerade fragst, ob du das auch kannst: Du kannst es. Schon ein Satz an die richtige Stelle zählt.</p>
-      <p class="small">Vielleicht fühlst du dich nicht schlau genug, nicht laut genug oder einfach nicht zuständig. Das geht fast allen so, die heute aktiv sind. Niemand verlangt von dir, dass du alles weißt.</p>
-      <div class="people">
-        <span>Du musst dich nicht auskennen</span>
-        <span>Du musst nicht laut sein</span>
-        <span>Ein kleiner Schritt zählt</span>
+<!-- ================= WELT OHNE / MIT ================= -->
+<section class="page" id="welt">
+  <div class="wrap">
+    <div class="narrow" style="margin:0">
+      <p class="eyebrow">Ein Gedankenexperiment</p>
+      <h2>Stell dir vor, es gäbe sie nicht.</h2>
+      <p class="muted">Schalte um und sieh, was diese Organisationen und die vielen Menschen dahinter tatsächlich erreicht haben.</p>
+    </div>
+
+    <div class="switch" role="group" aria-label="Ansicht wechseln">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" id="btn-ohne" aria-pressed="true" onclick="setWelt(false)">Welt ohne sie</button>
+      <button type="button" id="btn-mit" aria-pressed="false" onclick="setWelt(true)">Welt mit ihnen</button>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="callout">
+      <p class="eyebrow" style="color:var(--sun)">Und jetzt du</p>
+      <h2>Hinter jeder dieser Geschichten stehen ganz normale Menschen.</h2>
+      <p>Mitglieder, deren Beiträge die Recherchen bezahlen. Ehrenamtliche, die Infostände machen, Briefe schreiben oder Workshops begleiten. Schüler:innen, die in ihrer Schule abstimmen. Keine von ihnen musste vorher Expertin oder Politiker sein.</p>
+      <p>Du musst nicht laut sein und nicht alles wissen. Es reicht, wenn du anfängst.</p>
+      <div class="actions"><a class="btn sun" href="#mitmachen">Meinen ersten Schritt finden</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MITMACHEN ================= -->
+<section class="page" id="mitmachen" style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow panel">
+
+      <!-- Wege -->
+      <div class="step" id="s-wege">
+        <p class="eyebrow">Mitmachen</p>
+        <h2>Wie viel Zeit hast du gerade?</h2>
+        <p class="muted">Alle Wege enden mit einer freundlichen E-Mail, die wir für dich vorbereiten. Du kannst sie vor dem Absenden noch ändern.</p>
+        <div class="paths">
+          <button class="path" onclick="startQuiz()">
+            <span class="ico">🧭</span>
+            <span><strong>Ich nehme mir eine Minute</strong>
+            <span class="desc">Sieben kurze Aussagen. Danach zeigen wir dir, welche Organisation gut zu dir passt.</span></span>
+          </button>
+          <button class="path" onclick="startSchnell()">
+            <span class="ico">⚡</span>
+            <span><strong>Ich habe gerade kaum Zeit</strong>
+            <span class="desc">Du wählst direkt eine Organisation aus. Zwei Klicks, fertig.</span></span>
+          </button>
+          <button class="path" onclick="go('s-partei')">
+            <span class="ico">🏛️</span>
+            <span><strong>Ich möchte in eine Partei</strong>
+            <span class="desc">Wie du die passende findest und wie der Einstieg funktioniert.</span></span>
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- WEGE -->
-  <section id="wege" class="block">
-    <p class="eyebrow">Wähle deinen Weg</p>
-    <h2>Wie viel Zeit hast du gerade?</h2>
-    <p class="small">Alle drei Wege führen zum selben Ziel: einem ersten Schritt. Du kannst jederzeit wechseln.</p>
-    <div class="paths">
-      <button class="path" onclick="startQuiz()">
-        <span class="ico">🧭</span>
-        <span>
-          <strong>Ich nehme mir eine Minute</strong>
-          <span class="desc">Sechs kurze Aussagen. Am Ende bekommst du eine Organisation, die gut zu dir passt.</span>
-        </span>
-      </button>
-      <button class="path" onclick="startSchnell()">
-        <span class="ico">⚡</span>
-        <span>
-          <strong>Ich habe gerade kaum Zeit</strong>
-          <span class="desc">Du wählst direkt eine Organisation aus und schickst die Mail in zwei Klicks.</span>
-        </span>
-      </button>
-      <button class="path" onclick="show('partei')">
-        <span class="ico">🏛️</span>
-        <span>
-          <strong>Ich möchte in eine Partei</strong>
-          <span class="desc">Eine neutrale Übersicht der großen Parteien. Die Entscheidung triffst du selbst.</span>
-        </span>
-      </button>
-    </div>
-    <div class="warm">
-      <strong>Kosten:</strong> Mitmachen ist bei den Organisationen kostenlos, zum Beispiel über den Newsletter oder eine Aktion. Wer möchte, kann Fördermitglied werden. Den Betrag legst du meist selbst fest, üblich sind ein paar Euro im Monat. Bei Parteien hängt der Beitrag meist vom Einkommen ab und steht auf deren Website.
-    </div>
-  </section>
+      <!-- Quiz -->
+      <div class="step hidden" id="s-quiz">
+        <div class="progress"><div id="bar"></div></div>
+        <p class="small muted" id="nr"></p>
+        <p class="thesis" id="these"></p>
+        <div class="answers">
+          <button onclick="antworte(1)">Stimme zu</button>
+          <button onclick="antworte(0.5)">Teils, teils</button>
+          <button onclick="antworte(0)">Eher nicht</button>
+        </div>
+        <div class="row">
+          <button class="btn ghost" onclick="zurueck()">Zurück</button>
+          <span class="small muted">Es gibt keine falschen Antworten.</span>
+        </div>
+      </div>
 
-  <!-- QUIZ -->
-  <section id="quiz" class="block hidden">
-    <div class="progress"><div id="bar"></div></div>
-    <p class="small" id="nr"></p>
-    <p class="thesis" id="these"></p>
-    <div class="answers">
-      <button onclick="antworte('ja')">Stimme zu</button>
-      <button onclick="antworte('teils')">Teils, teils</button>
-      <button onclick="antworte('nein')">Stimme nicht zu</button>
-    </div>
-    <div class="row">
-      <button class="btn ghost" onclick="zurueck()">Zurück</button>
-      <span class="small">Es gibt keine falsche Antwort.</span>
-    </div>
-  </section>
+      <!-- Schnellwahl -->
+      <div class="step hidden" id="s-schnell">
+        <p class="eyebrow">Schnellweg</p>
+        <h2>Was liegt dir am meisten am Herzen?</h2>
+        <p class="muted">Nimm einfach das, was dich spontan anspricht.</p>
+        <div class="paths" id="schnell-liste"></div>
+        <div class="row"><button class="btn ghost" onclick="go('s-wege')">Zurück</button></div>
+      </div>
 
-  <!-- SCHNELL -->
-  <section id="schnell" class="block hidden">
-    <p class="eyebrow">Schnellweg</p>
-    <h2>Okay, kurz und knapp.</h2>
-    <p>Wähle die Organisation, die dich am meisten anspricht. Du musst nicht lange überlegen.</p>
-    <div class="paths" id="schnell-liste"></div>
-    <div class="row">
-      <button class="btn ghost" onclick="show('start')">Zurück</button>
-    </div>
-  </section>
+      <!-- Ergebnis -->
+      <div class="step hidden" id="s-ergebnis">
+        <p class="eyebrow">Dein Ergebnis</p>
+        <h2>Das könnte gut zu dir passen.</h2>
+        <div class="match" id="match">
+          <span class="badge">Bester Treffer</span>
+          <h3 id="res-name"></h3>
+          <p class="small muted" id="res-thema"></p>
+          <p id="res-text"></p>
+          <p class="small"><a id="res-link" target="_blank" rel="noopener">Website ansehen</a></p>
+        </div>
+        <p class="small muted">Auch passend für dich: <a href="#" id="res-alt" onclick="waehle(altKey);return false;"></a></p>
+        <div class="row">
+          <button class="btn ghost" onclick="startQuiz()">Nochmal</button>
+          <button class="btn green" onclick="waehle(ergebnisKey)">Weiter</button>
+        </div>
+      </div>
 
-  <!-- ERGEBNIS -->
-  <section id="result" class="block hidden">
-    <p class="eyebrow">Dein Ergebnis</p>
-    <h2>Das könnte ein guter Einstieg für dich sein.</h2>
-    <div class="match">
-      <span class="badge">Bester Match</span>
-      <h2 id="res-org" style="margin-top:10px"></h2>
-      <p class="small" id="res-thema"></p>
-      <p id="res-warum"></p>
-      <p class="small" id="res-hinweis"></p>
-    </div>
-    <p class="alt">Auch spannend für dich: <span id="res-alt"></span></p>
-    <div class="warm">
-      <strong>Vor Ort?</strong> Viele Städte haben einen Mieterverein, der zum Deutschen Mieterbund gehört. Dort kannst du dich engagieren und bekommst gleichzeitig Hilfe bei deinem eigenen Thema.
-    </div>
-    <div class="row">
-      <button class="btn ghost" onclick="startQuiz()">Nochmal</button>
-      <button class="btn" onclick="zumMail(ergebnisKey)">Ich mach den ersten Schritt</button>
-    </div>
-  </section>
+      <!-- Unterstützungsart -->
+      <div class="step hidden" id="s-art">
+        <p class="eyebrow" id="art-org"></p>
+        <h2>Wie möchtest du helfen?</h2>
+        <p class="muted">Beides ist wertvoll. Wähle, was gerade besser in dein Leben passt.</p>
+        <div class="two">
+          <button class="path" onclick="setArt('mitglied')">
+            <span class="ico">🤝</span>
+            <span><strong>Mitglied werden</strong>
+            <span class="desc">Du unterstützt die Arbeit dauerhaft und gibst ihr mehr Gewicht. Wenig Aufwand, große Wirkung.</span></span>
+          </button>
+          <button class="path" onclick="setArt('ehrenamt')">
+            <span class="ico">🙋</span>
+            <span><strong>Ehrenamtlich mithelfen</strong>
+            <span class="desc">Du bringst deine Zeit ein, vor Ort oder online. Wir fragen, was es bei ihnen gerade zu tun gibt.</span></span>
+          </button>
+        </div>
+        <div class="row"><button class="btn ghost" onclick="go(zurueckZu)">Zurück</button></div>
+      </div>
 
-  <!-- PARTEI -->
-  <section id="partei" class="block hidden">
-    <p class="eyebrow">Parteien</p>
-    <h2>Die Wahl liegt bei dir.</h2>
-    <p>Wir empfehlen dir keine Partei. Schau dir in Ruhe an, wofür sie stehen, und entscheide selbst. Auf den Websites findest du Programme und den Weg zum Beitritt.</p>
-    <ul class="links">
-      <li><strong>AfD</strong><a href="https://www.afd.de" target="_blank" rel="noopener">afd.de</a></li>
-      <li><strong>CDU</strong><a href="https://www.cdu.de" target="_blank" rel="noopener">cdu.de</a></li>
-      <li><strong>CSU</strong><a href="https://www.csu.de" target="_blank" rel="noopener">csu.de</a></li>
-      <li><strong>Die Grünen</strong><a href="https://www.gruene.de" target="_blank" rel="noopener">gruene.de</a></li>
-      <li><strong>Die Linke</strong><a href="https://www.die-linke.de" target="_blank" rel="noopener">die-linke.de</a></li>
-      <li><strong>FDP</strong><a href="https://www.fdp.de" target="_blank" rel="noopener">fdp.de</a></li>
-      <li><strong>SPD</strong><a href="https://www.spd.de" target="_blank" rel="noopener">spd.de</a></li>
-    </ul>
-    <div class="info">
-      <strong>Tipp:</strong> Eine Partei muss nicht die perfekte sein. Es reicht, wenn du in Teilen zustimmst und Lust hast, mitzureden. Ein offenes Ortstreffen ist ein guter erster Schritt, ganz ohne Verpflichtung.
-    </div>
-    <div class="row">
-      <button class="btn ghost" onclick="show('start')">Zurück</button>
-    </div>
-  </section>
+      <!-- Mail -->
+      <div class="step hidden" id="s-mail">
+        <p class="eyebrow">Fast geschafft</p>
+        <h2 id="mail-titel"></h2>
+        <p class="muted">Wir schreiben die Nachricht für dich vor. Alle Felder sind freiwillig. Du musst nichts Kluges schreiben.</p>
+        <label for="f-name">Dein Vorname</label>
+        <input id="f-name" type="text" autocomplete="given-name" placeholder="z. B. Anna">
+        <label for="f-ort">Deine Stadt</label>
+        <input id="f-ort" type="text" autocomplete="address-level2" placeholder="z. B. Magdeburg">
+        <div id="ehrenamt-felder">
+          <label for="f-zeit">Wie viel Zeit hast du ungefähr?</label>
+          <select id="f-zeit">
+            <option value="">Weiß ich noch nicht</option>
+            <option>ein paar Stunden im Monat</option>
+            <option>ein paar Stunden pro Woche</option>
+            <option>eher für einzelne Aktionen</option>
+          </select>
+          <label for="f-kann">Was machst du gern oder kannst du gut?</label>
+          <textarea id="f-kann" placeholder="z. B. mit Menschen reden, organisieren, schreiben, Social Media, Grafik …"></textarea>
+        </div>
+        <p class="recipient">Geht an: <strong id="mail-an"></strong></p>
+        <div class="row">
+          <button class="btn ghost" onclick="go('s-art')">Zurück</button>
+          <button class="btn green" onclick="sendeMail()">E-Mail vorbereiten ✉️</button>
+        </div>
+      </div>
 
-  <!-- MAIL -->
-  <section id="mail" class="block hidden">
-    <p class="eyebrow">Fast geschafft</p>
-    <h2 id="mail-titel"></h2>
-    <p>Wir bereiten dir eine freundliche Nachricht vor. Du kannst sie in deinem Mailprogramm noch ändern, bevor du sie abschickst. Du musst nichts Kluges schreiben.</p>
-    <label for="name">Dein Vorname (optional)</label>
-    <input id="name" type="text" placeholder="z. B. Anna">
-    <label for="ort">Deine Stadt (optional)</label>
-    <input id="ort" type="text" placeholder="z. B. Leipzig">
-    <p class="mailto">Empfänger: <strong id="mail-an"></strong></p>
-    <div class="row">
-      <button class="btn ghost" onclick="show('start')">Abbrechen</button>
-      <button class="btn" onclick="sendeMail()">E-Mail vorbereiten</button>
-    </div>
-  </section>
+      <!-- Fertig -->
+      <div class="step hidden" id="s-fertig">
+        <p class="eyebrow">Geschafft</p>
+        <h2>Danke. Genau so fängt es an.</h2>
+        <p>Dein Mailprogramm sollte sich jetzt mit einem fertigen Entwurf geöffnet haben. Schick ihn ab, wenn es sich richtig anfühlt.</p>
+        <p class="muted">Falls sich nichts geöffnet hat: Schreib einfach selbst an <strong id="fertig-mail"></strong>. Ein, zwei Sätze reichen.</p>
+        <div class="note"><strong>Noch ein kleiner Schritt?</strong> Erzähl einer Person davon, die vielleicht auch gerade nicht weiß, was sie tun kann. Das ist oft der wirksamste Schritt von allen.</div>
+        <div class="row">
+          <button class="btn ghost" onclick="go('s-wege')">Noch eine Organisation</button>
+          <button class="btn green" onclick="teilen()">Seite teilen</button>
+        </div>
+      </div>
 
-  <!-- FERTIG -->
-  <section id="fertig" class="block hidden">
-    <p class="eyebrow">Geschafft</p>
-    <h2>Das ist mehr, als die meisten tun.</h2>
-    <p>Dein Mailprogramm sollte sich jetzt mit einem fertigen Entwurf geöffnet haben. Schick ihn ab, wenn du magst. Wenn nicht, ist das auch okay. Du hast dich informiert und einen Schritt gemacht.</p>
-    <div class="info">
-      <strong>Wenn du später mehr Zeit hast:</strong> Abonniere den Newsletter, komm zu einer Aktion oder teile diese Seite mit jemandem, der auch mal etwas tun möchte.
-    </div>
-    <div class="row">
-      <button class="btn ghost" onclick="show('start')">Zurück zum Start</button>
-    </div>
-  </section>
+      <!-- Partei -->
+      <div class="step hidden" id="s-partei">
+        <p class="eyebrow">Parteien</p>
+        <h2>Mitreden, wo entschieden wird.</h2>
+        <p>Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv. Schon eine Person mehr macht dort einen Unterschied.</p>
+        <p>Welche Partei zu dir passt, entscheidest du selbst. Einen neutralen Überblick mit Kurzporträts aller Bundestagsparteien bietet die Bundeszentrale für politische Bildung.</p>
+        <p><a class="btn green" href="https://www.bpb.de/themen/parteien/parteien-in-deutschland/" target="_blank" rel="noopener">Parteien im Überblick (bpb)</a></p>
+        <div class="hint"><strong>So klappt der Einstieg:</strong> Auf der Website einer Partei findest du deinen Ortsverband. Die meisten Treffen sind offen für Gäste. Geh einfach einmal hin, ohne Verpflichtung. Eine Partei muss nicht in allem perfekt zu dir passen. Es reicht, wenn du mitreden möchtest.</div>
+        <div class="row"><button class="btn ghost" onclick="go('s-wege')">Zurück</button></div>
+      </div>
 
+    </div>
+  </div>
+</section>
 </main>
 
+<!-- ================= FOOTER ================= -->
 <footer>
-  Ein privates Mitmach-Projekt. Es besteht keine Verbindung zu den genannten Organisationen oder Parteien.
+  <div class="wrap">
+    <h4>Quellen zu den Beispielen</h4>
+    <ul id="quellen"></ul>
+    <p>projekt8dezember ist ein privates Mitmach-Projekt. Es besteht keine Verbindung zu den genannten Organisationen. Diese Seite speichert keine Daten. Die E-Mail entsteht ausschließlich in deinem eigenen Mailprogramm.</p>
+  </div>
 </footer>
 
 <script>
-  // Aussagen mit Gewichtung: je höher die Zahl, desto stärker zählt die Antwort für diese Organisation.
-  const THESEN = [
-    { text: "Banken und Finanzkonzerne sollten strenger kontrolliert werden.",
-      w: { finanzwende: 2, taxmenow: 1 } },
-    { text: "Lobbyisten sollten offenlegen müssen, wen sie in der Politik beeinflussen.",
-      w: { lobbycontrol: 2, mehrdemokratie: 1 } },
-    { text: "Sehr hohe Vermögen sollten stärker besteuert werden.",
-      w: { taxmenow: 2, steuergerechtigkeit: 1 } },
-    { text: "Steuerschlupflöcher und Steuerflucht sollten konsequent geschlossen werden.",
-      w: { steuergerechtigkeit: 2, lobbycontrol: 1 } },
-    { text: "Bürgerinnen und Bürger sollten bei wichtigen Fragen mitentscheiden können.",
-      w: { mehrdemokratie: 2 } },
-    { text: "Geldanlage und Altersvorsorge sollten für Normalverdienende einfacher und fairer werden.",
-      w: { finanzwende: 2 } }
-  ];
-
-  // Organisationen. E-Mail-Adressen vor der Veröffentlichung prüfen (siehe README).
-  const ORGS = {
-    finanzwende: {
-      name: "Bürgerbewegung Finanzwende", kurz: "Finanzwende",
-      thema: "Banken, Finanzmarkt, Geldanlage",
-      warum: "Konkrete Themen wie Mieten, Rente und Banken, sachlich erklärt. Die Bewegung wächst gerade stark, es ist also leicht, Anschluss zu finden.",
-      hinweis: "Der Verein ist nicht gemeinnützig, Beiträge sind also nicht von der Steuer absetzbar.",
-      email: "info@finanzwende.de"
-    },
-    lobbycontrol: {
-      name: "LobbyControl", kurz: "LobbyControl",
-      thema: "Einfluss von Konzernen auf die Politik",
-      warum: "Hier geht es um Recherche, Aufklärung und Kampagnen gegen verdeckten Lobbyismus. Dagegen ist fast jeder.",
-      hinweis: "Finanziert über Mitgliedsbeiträge sowie Spenden von Privatpersonen und Stiftungen.",
-      email: "info@lobbycontrol.de"
-    },
-    steuergerechtigkeit: {
-      name: "Netzwerk Steuergerechtigkeit", kurz: "Netzwerk Steuergerechtigkeit",
-      thema: "Steuerflucht und Vermögensverschleierung",
-      warum: "Fachlich fundiert und getragen von Gewerkschaften sowie kirchlichen und entwicklungspolitischen Gruppen.",
-      hinweis: "",
-      email: "info@netzwerk-steuergerechtigkeit.de"
-    },
-    taxmenow: {
-      name: "taxmenow", kurz: "taxmenow",
-      thema: "Reiche, die höhere Steuern für Reiche fordern",
-      warum: "Eine Initiative von Menschen mit viel Geld, die selbst mehr Steuern fordern. Das entkräftet den Neid-Vorwurf von vornherein.",
-      hinweis: "",
-      email: "info@taxmenow.de"
-    },
-    mehrdemokratie: {
-      name: "Mehr Demokratie", kurz: "Mehr Demokratie",
-      thema: "Volksentscheide, Bürgerräte",
-      warum: "Überparteilich und engagiert für mehr Mitbestimmung. Genau mit diesem Werkzeug werden Volksentscheide durchgesetzt.",
-      hinweis: "",
-      email: "info@mehr-demokratie.de"
-    }
-  };
-
-  const VAL = { ja: 1, teils: 0.5, nein: 0 };
-  let i = 0, antworten = [], ergebnisKey = null, gewaehlt = null;
-
-  const $ = s => document.querySelector(s);
-
-  function show(id) {
-    document.querySelectorAll("section.block").forEach(s => s.classList.toggle("hidden", s.id !== id && !(id === "start" && s.id === "wege")));
-    if (id === "start") {
-      document.getElementById("start").classList.remove("hidden");
-      document.getElementById("wege").classList.remove("hidden");
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+/* =========================================================
+   Organisationen
+   ohne/mit: Texte für das Gedankenexperiment
+   E-Mail-Adressen: aus den Einträgen im Lobbyregister des
+   Bundestags bzw. den Impressen der Organisationen
+   ========================================================= */
+const ORGS = {
+  lobbycontrol: {
+    name: "LobbyControl", c: "#d1495b", ico: "🔍",
+    thema: "Lobbyismus und Einfluss auf Gesetze",
+    ohne: "Wer im Bundestag für Konzerne Lobbyarbeit macht und wie viel Geld dahintersteckt, bliebe im Dunkeln.",
+    mit: "Seit 2022 gibt es ein verpflichtendes Lobbyregister beim Bundestag, 2024 wurde es nachgeschärft. Seit Juni 2024 müssen Gesetzentwürfe der Regierung zeigen, wer wesentlich mitgeschrieben hat. LobbyControl hat dafür jahrelang Druck gemacht und prüft heute, ob die Regeln auch eingehalten werden.",
+    fact: "Fakt: Laut einer Auswertung fehlte dieser „Lobby-Fußabdruck“ im ersten Jahr in 93 Prozent der Fälle oder wurde verneint. Genau deshalb braucht es Leute, die hinschauen.",
+    text: "LobbyControl deckt auf, wie Konzerne Politik beeinflussen, und kämpft für klare Regeln. Recherche, Kampagnen und Bildungsarbeit, getragen von vielen Mitgliedern.",
+    email: "kontakt@lobbycontrol.de", web: "https://www.lobbycontrol.de"
+  },
+  fragdenstaat: {
+    name: "FragDenStaat", c: "#3a6ea5", ico: "📂",
+    thema: "Informationsfreiheit: Behörden müssen antworten",
+    ohne: "Gutachten und Akten der Behörden blieben in den Schubladen, auch wenn sie uns alle betreffen.",
+    mit: "Nach dem Informationsfreiheitsgesetz darf jede und jeder Behörden befragen, ganz ohne Begründung. Über FragDenStaat kam so ein staatliches Gutachten zu Krebsrisiken von Glyphosat ans Licht. Die Bundesregierung klagte per Urheberrecht dagegen und verlor am Ende vor dem Bundesgerichtshof.",
+    fact: "Fakt: Mehr als die Hälfte aller Anfragen nach den Informationsfreiheitsgesetzen in Deutschland läuft über FragDenStaat.",
+    text: "FragDenStaat hilft allen, Behörden Fragen zu stellen, und klagt, wenn Behörden mauern. Ein Projekt der gemeinnützigen Open Knowledge Foundation.",
+    email: "info@fragdenstaat.de", web: "https://fragdenstaat.de"
+  },
+  finanzwende: {
+    name: "Bürgerbewegung Finanzwende", c: "#2a7f62", ico: "🏦",
+    thema: "Banken, Steuertricks, faire Finanzen",
+    ohne: "Der größte Steuerskandal der Bundesrepublik wäre längst vergessen, und das Geld bliebe bei den Banken.",
+    mit: "Bei Cum-Ex ließen sich Investoren eine Steuer mehrfach erstatten, die nur einmal gezahlt wurde. Der Schaden liegt bei mindestens zehn Milliarden Euro. Anne Brorhilker, die als Staatsanwältin die Ermittlungen leitete, arbeitet heute bei Finanzwende, damit das Geld zurückgeholt und Finanzkriminalität besser verfolgt wird.",
+    fact: "Fakt: Gegründet 2018 von Gerhard Schick, damals noch Bundestagsabgeordneter.",
+    text: "Finanzwende macht Druck für ein Finanzsystem, das den Menschen dient und nicht umgekehrt. Konkrete Themen wie Rente, Geldanlage und Steuerbetrug.",
+    email: "info@finanzwende.de", web: "https://www.finanzwende.de"
+  },
+  steuergerechtigkeit: {
+    name: "Netzwerk Steuergerechtigkeit", c: "#7a5c99", ico: "⚖️",
+    thema: "Steuerflucht, Geldwäsche, versteckte Vermögen",
+    ohne: "Niemand wüsste, wem die eigene Mietwohnung eigentlich gehört, oder ob dahinter Geldwäsche steckt.",
+    mit: "Engagierte aus dem Netzwerk haben 433 Firmen untersucht, die in Berlin Immobilien besitzen. Bei 135 davon fanden sie trotz aller Register keinen Menschen als Eigentümer. Solche Recherchen zeigen, wo Steuerflucht und Geldwäsche leicht gemacht werden, und landen als Stellungnahmen im Bundestag.",
+    fact: "Fakt: Getragen von Gewerkschaften sowie kirchlichen und entwicklungspolitischen Gruppen.",
+    text: "Das Netzwerk Steuergerechtigkeit rechnet nach, wo Reiche und Konzerne sich vor Steuern drücken, und berät den Bundestag mit Fachwissen.",
+    email: "info@netzwerk-steuergerechtigkeit.de", web: "https://www.netzwerk-steuergerechtigkeit.de"
+  },
+  courage: {
+    name: "Schule ohne Rassismus – Schule mit Courage", c: "#e07a1f", ico: "🏫",
+    thema: "Schulen gegen Rassismus und Diskriminierung",
+    ohne: "Kinder, die wegen ihres Namens, ihres Glaubens oder ihrer Hautfarbe ausgegrenzt werden, stünden oft allein da.",
+    mit: "Seit 1995 wächst das größte Schulnetzwerk Deutschlands: Rund 4.870 Schulen gehören dazu, etwa zwei Millionen Schüler:innen lernen dort. Aufgenommen wird eine Schule nur, wenn mindestens 70 Prozent aller Menschen dort zustimmen, sich gegen Diskriminierung einzusetzen.",
+    fact: "Fakt: Jede Schule braucht eine Patin oder einen Paten. Und lokale Unterstützer:innen, die Projekte begleiten.",
+    text: "Das Netzwerk stärkt Schüler:innen, die sich an ihrer Schule gegen Rassismus und jede Form von Diskriminierung einsetzen. Getragen von Aktion Courage e. V.",
+    email: "schule@aktioncourage.org", web: "https://www.schule-ohne-rassismus.org"
+  },
+  kiga: {
+    name: "Kreuzberger Initiative gegen Antisemitismus (KIgA)", c: "#1f8a9e", ico: "✡️",
+    thema: "Bildung gegen Antisemitismus",
+    ohne: "Antisemitische Sprüche im Klassenzimmer blieben oft unwidersprochen, und Lehrkräfte wären damit allein.",
+    mit: "Seit 2003 entwickelt die KIgA Bildungsangebote gegen Antisemitismus für Schulen, Jugendliche und Lehrkräfte. Der Präsident des Zentralrats der Juden würdigte ihre Arbeit als Beweis, dass der Kampf gegen Antisemitismus möglich ist.",
+    fact: "Fakt: Ihre Arbeit hängt stark an Fördermitteln, und die sind nie sicher. Unterstützung von Einzelnen hilft hier besonders.",
+    text: "Die KIgA macht politische Bildung gegen Antisemitismus und andere Formen von Diskriminierung, besonders mit jungen Menschen.",
+    email: "mail@kiga-berlin.org", web: "https://www.kiga-berlin.org"
+  },
+  mehrdemokratie: {
+    name: "Mehr Demokratie", c: "#4f772d", ico: "🗳️",
+    thema: "Mitbestimmung, Bürgerräte, Volksentscheide",
+    ohne: "Zwischen zwei Wahlen hätten Bürgerinnen und Bürger kaum etwas zu sagen.",
+    mit: "2023 setzte der Bundestag zum ersten Mal offiziell einen Bürgerrat ein. Zufällig geloste Menschen berieten über Ernährung. Mehr Demokratie hatte das jahrelang gefordert und hat ihn mitorganisiert. 2024 hatte ihre Verfassungsbeschwerde gegen das neue Wahlrecht teilweise Erfolg.",
+    fact: "Fakt: 1988 als kleine Initiative gestartet, mit dem Ziel, bundesweite Volksentscheide durchzusetzen. Daran arbeitet der Verein bis heute.",
+    text: "Mehr Demokratie setzt sich überparteilich für mehr Mitsprache ein: Bürgerräte, Volksentscheide und ein faires Wahlrecht.",
+    email: "info@mehr-demokratie.de", web: "https://www.mehr-demokratie.de"
   }
+};
 
-  // Quiz
-  function startQuiz() {
-    i = 0; antworten = [];
-    show("quiz");
-    renderThese();
+/* Aussagen. w = wie stark die Antwort für eine Organisation zählt */
+const THESEN = [
+  { t: "Ich möchte wissen, wer an unseren Gesetzen mitschreibt.", w: { lobbycontrol: 2, fragdenstaat: 1 } },
+  { t: "Behörden sollten offenlegen, was sie wissen, wenn Bürger:innen danach fragen.", w: { fragdenstaat: 2, lobbycontrol: 1 } },
+  { t: "Es ärgert mich, dass Banken mit Steuertricks Milliarden verdient haben.", w: { finanzwende: 2, steuergerechtigkeit: 1 } },
+  { t: "Wem Wohnungen und Firmen wirklich gehören, sollte kein Geheimnis sein.", w: { steuergerechtigkeit: 2, finanzwende: 1 } },
+  { t: "Kinder sollten schon in der Schule lernen, für andere einzustehen.", w: { courage: 2, kiga: 1 } },
+  { t: "Jüdinnen und Juden sollen in Deutschland sicher leben können. Dafür braucht es Aufklärung.", w: { kiga: 2, courage: 1 } },
+  { t: "Bürgerinnen und Bürger sollten öfter direkt mitentscheiden können.", w: { mehrdemokratie: 2, lobbycontrol: 1 } }
+];
+
+/* Quellen für den Footer */
+const QUELLEN = [
+  ["Lobbyregister seit 2022, Reform 2024 (Landeszentrale für politische Bildung BW)", "https://www.lpb-bw.de/lobbyismus"],
+  ["Ein Jahr exekutiver Fußabdruck (Verbraucherzentrale Bundesverband)", "https://www.vzbv.de/meldungen/alibi-fussspur-statt-echtem-exekutiven-fussabdruck"],
+  ["FragDenStaat gewinnt im Streit um Glyphosat-Gutachten (netzpolitik.org)", "https://netzpolitik.org/2022/zensurheberrecht-fragdenstaat-gewinnt-im-streit-um-glyphosat-gutachten/"],
+  ["Cum-Ex: mindestens zehn Milliarden Euro Schaden (dpa, inFranken)", "https://www.infranken.de/deutschland/justiz-arbeitet-cum-ex-skandal-auf-art-5812845,PRINT"],
+  ["Anne Brorhilker wechselt zu Finanzwende (web.de)", "https://web.de/magazine/politik/brorhilker-bessere-bekaempfung-finanzkriminalitaet-39894780"],
+  ["Anonyme Immobilieneigentümer in Berlin (Berliner Mieterverein)", "https://www.berliner-mieterverein.de/magazin/online/mm0920/transparenzregister-gegen-das-versteckspiel-von-geldwaeschern-und-steuerhinterziehern-092023.htm"],
+  ["Rund 4.870 Courage-Schulen (Niedersächsisches Kultusministerium)", "https://www.mk.niedersachsen.de/startseite/aktuelles/presseinformationen/theodor-heuss-gymnasium-wolfenbuttel-wird-niedersachsens-500-schule-im-netzwerk-schule-ohne-rassismus-schule-mit-courage-246901.html"],
+  ["15 Jahre KIgA (Jüdische Allgemeine)", "https://www.juedische-allgemeine.de/unsere-woche/vom-kiez-in-die-welt"],
+  ["Erster Bürgerrat des Bundestags (Jahresbericht Mehr Demokratie 2023)", "https://www.lobbyregister.bundestag.de/media/27/a4/482547/2024-05-24_jahresbericht-23_final.pdf"],
+  ["Siegmund zum Ministerpräsidenten gewählt (ZDFheute)", "https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html"]
+];
+
+/* ================= Gedankenexperiment ================= */
+function renderCards() {
+  const box = document.getElementById("cards");
+  for (const [key, o] of Object.entries(ORGS)) {
+    const el = document.createElement("article");
+    el.className = "card";
+    el.style.setProperty("--c", o.c);
+    el.innerHTML = `
+      <div class="head"><span class="ico"></span><span class="org"></span></div>
+      <p class="ohne"></p>
+      <p class="mit"></p>
+      <p class="fact"></p>`;
+    el.querySelector(".ico").textContent = o.ico;
+    el.querySelector(".org").textContent = o.name;
+    el.querySelector(".ohne").textContent = o.ohne;
+    el.querySelector(".mit").textContent = o.mit;
+    const fact = el.querySelector(".fact");
+    fact.textContent = o.fact + " ";
+    const a = document.createElement("a");
+    a.href = "#mitmachen"; a.textContent = "Hier mitmachen →";
+    a.onclick = e => { e.preventDefault(); direktWaehlen(key); };
+    fact.appendChild(a);
+    box.appendChild(el);
   }
+}
 
-  function renderThese() {
-    $("#these").textContent = THESEN[i].text;
-    $("#nr").textContent = `Aussage ${i + 1} von ${THESEN.length}`;
-    $("#bar").style.width = (i / THESEN.length * 100) + "%";
+function setWelt(mit) {
+  document.body.classList.toggle("mit", mit);
+  document.getElementById("btn-ohne").setAttribute("aria-pressed", !mit);
+  document.getElementById("btn-mit").setAttribute("aria-pressed", mit);
+  movePill();
+}
+function movePill() {
+  const active = document.body.classList.contains("mit") ? "btn-mit" : "btn-ohne";
+  const b = document.getElementById(active);
+  const pill = document.querySelector(".switch .pill");
+  pill.style.left = b.offsetLeft + "px";
+  pill.style.width = b.offsetWidth + "px";
+}
+window.addEventListener("resize", movePill);
+
+/* ================= Navigation im Mitmach-Bereich ================= */
+const $ = id => document.getElementById(id);
+function go(id) {
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("hidden", s.id !== id));
+  $("mitmachen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ================= Quiz ================= */
+let i = 0, antworten = [], ergebnisKey = null, altKey = null, gewaehlt = null, art = null, zurueckZu = "s-wege";
+
+function startQuiz() { i = 0; antworten = []; renderThese(); go("s-quiz"); }
+function renderThese() {
+  $("these").textContent = THESEN[i].t;
+  $("nr").textContent = `Aussage ${i + 1} von ${THESEN.length}`;
+  $("bar").style.width = (i / THESEN.length * 100) + "%";
+}
+function antworte(v) {
+  antworten[i] = v;
+  if (i < THESEN.length - 1) { i++; renderThese(); } else ergebnis();
+}
+function zurueck() { if (i > 0) { i--; renderThese(); } else go("s-wege"); }
+
+function ergebnis() {
+  const p = {};
+  Object.keys(ORGS).forEach(k => p[k] = 0);
+  THESEN.forEach((t, n) => { for (const [k, w] of Object.entries(t.w)) p[k] += w * (antworten[n] ?? 0); });
+  const s = Object.keys(ORGS).sort((a, b) => p[b] - p[a]);
+  ergebnisKey = s[0]; altKey = s[1];
+  const o = ORGS[ergebnisKey];
+  $("match").style.setProperty("--c", o.c);
+  $("res-name").textContent = o.name;
+  $("res-thema").textContent = o.thema;
+  $("res-text").textContent = o.text;
+  $("res-link").href = o.web;
+  $("res-alt").textContent = ORGS[altKey].name;
+  zurueckZu = "s-ergebnis";
+  go("s-ergebnis");
+}
+
+/* ================= Schnellweg ================= */
+function startSchnell() {
+  const box = $("schnell-liste");
+  box.innerHTML = "";
+  for (const [key, o] of Object.entries(ORGS)) {
+    const b = document.createElement("button");
+    b.className = "path";
+    b.innerHTML = `<span class="ico"></span><span><strong></strong><span class="desc"></span></span>`;
+    b.querySelector(".ico").textContent = o.ico;
+    b.querySelector("strong").textContent = o.thema;
+    b.querySelector(".desc").textContent = o.name;
+    b.onclick = () => { zurueckZu = "s-schnell"; waehle(key); };
+    box.appendChild(b);
   }
+  go("s-schnell");
+}
+function direktWaehlen(key) { zurueckZu = "s-wege"; waehle(key); }
 
-  function antworte(v) {
-    antworten[i] = v;
-    if (i < THESEN.length - 1) { i++; renderThese(); }
-    else ergebnis();
+/* ================= Art der Unterstützung ================= */
+function waehle(key) {
+  gewaehlt = key;
+  $("art-org").textContent = ORGS[key].name;
+  go("s-art");
+}
+function setArt(a) {
+  art = a;
+  const o = ORGS[gewaehlt];
+  $("mail-titel").textContent = a === "mitglied" ? `Mitglied werden bei ${o.name}` : `Mithelfen bei ${o.name}`;
+  $("ehrenamt-felder").style.display = a === "ehrenamt" ? "block" : "none";
+  $("mail-an").textContent = o.email;
+  go("s-mail");
+}
+
+/* ================= E-Mail ================= */
+function sendeMail() {
+  const o = ORGS[gewaehlt];
+  const name = $("f-name").value.trim();
+  const ort = $("f-ort").value.trim();
+  const zeit = $("f-zeit").value;
+  const kann = $("f-kann").value.trim();
+  let betreff, body = "Hallo liebes Team,\n\n";
+
+  if (art === "mitglied") {
+    betreff = "Ich möchte Mitglied werden";
+    body += "ich habe von eurer Arbeit erfahren und möchte sie gern dauerhaft unterstützen, als Mitglied oder Fördermitglied.\n\n" +
+            "Könnt ihr mir sagen, wie das bei euch funktioniert?\n\n";
+  } else {
+    betreff = "Ich möchte ehrenamtlich mithelfen";
+    body += "ich habe von eurer Arbeit erfahren und würde gern ehrenamtlich mithelfen. Ich bin neu in dem Thema, aber motiviert.\n\n";
+    if (zeit) body += `Zeitlich passt mir ${zeit}.\n`;
+    if (kann) body += `Was ich gern mache oder gut kann: ${kann}\n`;
+    if (ort) body += `Ich wohne in ${ort}. Gibt es dort eine Gruppe oder kann ich online helfen?\n`;
+    body += "\nWas wäre ein guter Einstieg für mich?\n\n";
   }
+  body += "Viele Grüße";
+  const unterschrift = [name, (art === "mitglied" && ort) ? `aus ${ort}` : ""].filter(Boolean).join(" ");
+  if (unterschrift) body += "\n" + unterschrift;
 
-  function zurueck() {
-    if (i > 0) { i--; renderThese(); }
-    else show("start");
-  }
+  $("fertig-mail").textContent = o.email;
+  window.location.href = `mailto:${o.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(body)}`;
+  setTimeout(() => go("s-fertig"), 700);
+}
 
-  function ergebnis() {
-    const punkte = {};
-    Object.keys(ORGS).forEach(k => punkte[k] = 0);
-    THESEN.forEach((t, n) => {
-      const v = VAL[antworten[n]] ?? 0;
-      for (const [k, w] of Object.entries(t.w)) punkte[k] += w * v;
-    });
-    // Bei Gleichstand bleibt die Reihenfolge oben, also Finanzwende als Einstieg.
-    const sortiert = Object.keys(ORGS).sort((a, b) => punkte[b] - punkte[a]);
-    ergebnisKey = sortiert[0];
-    const o = ORGS[ergebnisKey];
-    const alt = ORGS[sortiert[1]];
+/* ================= Teilen ================= */
+function teilen() {
+  const data = { title: "projekt8dezember", text: "Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in einer Minute deinen ersten Schritt.", url: location.href.split("#")[0] };
+  if (navigator.share) { navigator.share(data).catch(() => {}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(() => alertLeise("Link kopiert")); }
+}
+function alertLeise(txt) {
+  const b = document.querySelector("#s-fertig .btn.green");
+  const alt = b.textContent; b.textContent = txt;
+  setTimeout(() => b.textContent = alt, 1800);
+}
 
-    $("#res-org").textContent = o.name;
-    $("#res-thema").textContent = o.thema;
-    $("#res-warum").textContent = o.warum;
-    $("#res-hinweis").textContent = o.hinweis;
-    $("#res-alt").textContent = `${alt.name} (${alt.thema})`;
-    show("result");
-  }
-
-  // Schnellweg
-  function startSchnell() {
-    const liste = $("#schnell-liste");
-    liste.innerHTML = "";
-    Object.keys(ORGS).forEach(key => {
-      const o = ORGS[key];
-      const b = document.createElement("button");
-      b.className = "path";
-      const ico = document.createElement("span");
-      ico.className = "ico"; ico.textContent = "✉️";
-      const txt = document.createElement("span");
-      const st = document.createElement("strong"); st.textContent = o.name;
-      const ds = document.createElement("span"); ds.className = "desc"; ds.textContent = o.thema;
-      txt.appendChild(st); txt.appendChild(ds);
-      b.appendChild(ico); b.appendChild(txt);
-      b.onclick = () => zumMail(key);
-      liste.appendChild(b);
-    });
-    show("schnell");
-  }
-
-  // Mail
-  function zumMail(key) {
-    gewaehlt = key;
-    const o = ORGS[key];
-    $("#mail-titel").textContent = `Mach mit bei ${o.kurz}`;
-    $("#mail-an").textContent = o.email;
-    show("mail");
-  }
-
-  function sendeMail() {
-    const o = ORGS[gewaehlt];
-    const name = $("#name").value.trim();
-    const ort = $("#ort").value.trim();
-    const betreff = "Ich möchte mitmachen";
-    let body = `Hallo ${o.kurz}-Team,\n\n` +
-      "ich habe mich auf projekt8dezember über eure Arbeit informiert und möchte aktiv werden. " +
-      "Ich bin noch neu in dem Thema, aber neugierig und motiviert.\n\n" +
-      "Wie kann ich einsteigen? Zum Beispiel über euren Newsletter, eine Aktion oder eine Gruppe in meiner Nähe.\n\n" +
-      "Vielen Dank und viele Grüße";
-    if (name || ort) body += "\n" + [name, ort ? `aus ${ort}` : ""].filter(Boolean).join(", ");
-    window.location.href = `mailto:${o.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(body)}`;
-    setTimeout(() => show("fertig"), 800);
-  }
+/* ================= Start ================= */
+renderCards();
+const ql = document.getElementById("quellen");
+for (const [t, u] of QUELLEN) {
+  const li = document.createElement("li"), a = document.createElement("a");
+  a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = t;
+  li.appendChild(a); ql.appendChild(li);
+}
+requestAnimationFrame(movePill);
 </script>
 </body>
 </html>
