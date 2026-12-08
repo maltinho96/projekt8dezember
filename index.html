@@ -122,6 +122,15 @@
     .hero h1{margin-top:40px}
     .switch button{padding:10px 14px;font-size:.92rem}
   }
+
+  /* Ergänzungen: Rollen, Alternativen, deaktivierte Wege */
+  .rolle{background:#f7f5ef;border-radius:12px;padding:12px 14px;margin:12px 0}
+  .match .btn{margin-top:6px}
+  .alts{display:grid;gap:10px;margin-top:8px}
+  .path.alt{border-left:5px solid var(--c)}
+  .path:disabled{opacity:.55;cursor:not-allowed;transform:none;background:#faf9f6}
+  .path:disabled:hover{border-color:var(--line);background:#faf9f6}
+  #s-zeit .paths{margin-top:18px}
 </style>
 </head>
 <body>
@@ -135,14 +144,14 @@
       <span class="date">8. Dezember 2026</span>
     </div>
     <h1>Was wäre die Welt ohne all die Menschen, die <em>Gutes tun</em>?</h1>
-    <p class="lead">Menschen, die nachfragen, nachrechnen, aufklären und dranbleiben. Meistens sieht man sie nicht. Aber ohne sie sähe unser Land anders aus.</p>
+    <p class="lead">Menschen, die nachfragen, Radtouren leiten, für bessere Züge streiten oder mit Schulklassen über Rassismus reden. Meistens sieht man sie nicht. Aber ohne sie sähe unser Land anders aus.</p>
     <div class="news">
       <strong>Heute</strong> hat der Landtag von Sachsen-Anhalt Ulrich Siegmund zum Ministerpräsidenten gewählt. Er ist der erste Ministerpräsident der AfD. Den Landesverband der Partei stuft der Verfassungsschutz Sachsen-Anhalt als gesichert rechtsextremistisch ein.<br><br>
-      So ein Tag kann sich lähmend anfühlen. Vielleicht denkst du: Was soll ich da schon ausrichten? Mehr, als du glaubst.
+      So ein Tag kann sich lähmend anfühlen. Vielleicht denkst du: Was soll ich da schon ausrichten? Mehr, als du glaubst. Und du brauchst dafür nichts, was du nicht schon kannst.
     </div>
     <div class="actions">
-      <a class="btn sun" href="#welt">Zeig mir, was Menschen bewirken</a>
-      <a class="btn line" href="#mitmachen">Direkt zum Mitmachen</a>
+      <a class="btn sun" href="#mitmachen">Finde heraus, was zu dir passt</a>
+      <a class="btn line" href="#welt">Was Menschen bewirken</a>
     </div>
   </div>
   <div class="wave"></div>
@@ -150,48 +159,21 @@
 
 <main>
 
-<!-- ================= WELT OHNE / MIT ================= -->
-<section class="page" id="welt">
-  <div class="wrap">
-    <div class="narrow" style="margin:0">
-      <p class="eyebrow">Ein Gedankenexperiment</p>
-      <h2>Stell dir vor, es gäbe sie nicht.</h2>
-      <p class="muted">Schalte um und sieh, was diese Organisationen und die vielen Menschen dahinter tatsächlich erreicht haben.</p>
-    </div>
-
-    <div class="switch" role="group" aria-label="Ansicht wechseln">
-      <span class="pill" aria-hidden="true"></span>
-      <button type="button" id="btn-ohne" aria-pressed="true" onclick="setWelt(false)">Welt ohne sie</button>
-      <button type="button" id="btn-mit" aria-pressed="false" onclick="setWelt(true)">Welt mit ihnen</button>
-    </div>
-
-    <div class="grid" id="cards"></div>
-
-    <div class="callout">
-      <p class="eyebrow" style="color:var(--sun)">Und jetzt du</p>
-      <h2>Hinter jeder dieser Geschichten stehen ganz normale Menschen.</h2>
-      <p>Mitglieder, deren Beiträge die Recherchen bezahlen. Ehrenamtliche, die Infostände machen, Briefe schreiben oder Workshops begleiten. Schüler:innen, die in ihrer Schule abstimmen. Keine von ihnen musste vorher Expertin oder Politiker sein.</p>
-      <p>Du musst nicht laut sein und nicht alles wissen. Es reicht, wenn du anfängst.</p>
-      <div class="actions"><a class="btn sun" href="#mitmachen">Meinen ersten Schritt finden</a></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= MITMACHEN ================= -->
-<section class="page" id="mitmachen" style="padding-top:0">
+<section class="page" id="mitmachen">
   <div class="wrap">
     <div class="narrow panel">
 
-      <!-- Wege -->
+      <!-- Start -->
       <div class="step" id="s-wege">
         <p class="eyebrow">Mitmachen</p>
-        <h2>Wie viel Zeit hast du gerade?</h2>
-        <p class="muted">Alle Wege enden mit einer freundlichen E-Mail, die wir für dich vorbereiten. Du kannst sie vor dem Absenden noch ändern.</p>
+        <h2>Was kannst du gut? Was macht dir Spaß?</h2>
+        <p class="muted">Wir fragen nicht, was du über Politik weißt. Wir fragen, was du gern machst. Daraus suchen wir Organisationen, die genau solche Menschen ehrenamtlich suchen.</p>
         <div class="paths">
           <button class="path" onclick="startQuiz()">
             <span class="ico">🧭</span>
-            <span><strong>Ich nehme mir eine Minute</strong>
-            <span class="desc">Sieben kurze Aussagen und eine Frage zu Parteien. Danach zeigen wir dir, was gut zu dir passt.</span></span>
+            <span><strong>Ich nehme mir zwei Minuten</strong>
+            <span class="desc">Zehn kurze Fragen zu dir, eine zu deiner Zeit, eine zu Parteien. Dann siehst du, wo du gebraucht wirst.</span></span>
           </button>
           <button class="path" onclick="startSchnell()">
             <span class="ico">⚡</span>
@@ -201,14 +183,14 @@
         </div>
       </div>
 
-      <!-- Quiz -->
+      <!-- Quiz: Fähigkeiten und Interessen -->
       <div class="step hidden" id="s-quiz">
         <div class="progress"><div id="bar"></div></div>
         <p class="small muted" id="nr"></p>
         <p class="thesis" id="these"></p>
         <div class="answers">
-          <button onclick="antworte(1)">Stimme zu</button>
-          <button onclick="antworte(0.5)">Teils, teils</button>
+          <button onclick="antworte(1)">Das bin ich</button>
+          <button onclick="antworte(0.5)">Ein bisschen</button>
           <button onclick="antworte(0)">Eher nicht</button>
         </div>
         <div class="row">
@@ -217,11 +199,38 @@
         </div>
       </div>
 
+      <!-- Zeit -->
+      <div class="step hidden" id="s-zeit">
+        <div class="progress"><div style="width:92%"></div></div>
+        <p class="small muted">Fast fertig</p>
+        <p class="thesis">Wie viel Zeit hast du im Moment?</p>
+        <div class="paths">
+          <button class="path" onclick="setZeit('kaum')"><span class="ico">☕</span><span><strong>Kaum</strong><span class="desc">Ich möchte lieber mit einer Mitgliedschaft unterstützen.</span></span></button>
+          <button class="path" onclick="setZeit('ab')"><span class="ico">📅</span><span><strong>Ab und zu</strong><span class="desc">Für einzelne Aktionen oder Termine.</span></span></button>
+          <button class="path" onclick="setZeit('regel')"><span class="ico">🔁</span><span><strong>Regelmäßig ein paar Stunden</strong><span class="desc">Ich möchte dauerhaft mit anpacken.</span></span></button>
+        </div>
+        <div class="row"><button class="btn ghost" onclick="i=FRAGEN.length-1;renderThese();go('s-quiz')">Zurück</button></div>
+      </div>
+
+      <!-- Partei-Frage -->
+      <div class="step hidden" id="s-parteifrage">
+        <div class="progress"><div style="width:100%"></div></div>
+        <p class="small muted">Letzte Frage</p>
+        <p class="thesis">Könntest du dir auch vorstellen, in einer Partei mitzumachen?</p>
+        <p class="muted small">Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv, da macht schon eine Person mehr einen Unterschied. Das geht auch zusätzlich zu einer Organisation.</p>
+        <div class="answers">
+          <button onclick="parteiAntwort('ja')">Ja, gern</button>
+          <button onclick="parteiAntwort('vielleicht')">Vielleicht</button>
+          <button onclick="parteiAntwort('nein')">Eher nicht</button>
+        </div>
+        <div class="row"><button class="btn ghost" onclick="go('s-zeit')">Zurück</button></div>
+      </div>
+
       <!-- Schnellwahl -->
       <div class="step hidden" id="s-schnell">
         <p class="eyebrow">Schnellweg</p>
-        <h2>Was liegt dir am meisten am Herzen?</h2>
-        <p class="muted">Nimm einfach das, was dich spontan anspricht.</p>
+        <h2>Was spricht dich spontan an?</h2>
+        <p class="muted">Nimm einfach das, was dich zuerst anlacht.</p>
         <div class="paths" id="schnell-liste"></div>
         <div class="row"><button class="btn ghost" onclick="go('s-wege')">Zurück</button></div>
       </div>
@@ -229,15 +238,19 @@
       <!-- Ergebnis -->
       <div class="step hidden" id="s-ergebnis">
         <p class="eyebrow">Dein Ergebnis</p>
-        <h2>Das könnte gut zu dir passen.</h2>
+        <h2 id="erg-titel">Hier wirst du gebraucht.</h2>
+        <p class="muted" id="erg-intro"></p>
         <div class="match" id="match">
-          <span class="badge">Bester Treffer</span>
+          <span class="badge">Passt am besten</span>
           <h3 id="res-name"></h3>
           <p class="small muted" id="res-thema"></p>
-          <p id="res-text"></p>
+          <p class="rolle"><strong>Was du dort tun könntest:</strong> <span id="res-rolle"></span></p>
           <p class="small"><a id="res-link" target="_blank" rel="noopener">Website ansehen</a></p>
+          <button class="btn green" onclick="waehle(ergebnisKey)">Hier mitmachen</button>
         </div>
-        <p class="small muted">Auch passend für dich: <a href="#" id="res-alt" onclick="waehle(altKey);return false;"></a></p>
+        <p class="small muted" style="margin-top:18px">Passt auch gut zu dir:</p>
+        <div class="alts" id="alts"></div>
+
         <div class="hint" id="partei-box" style="display:none">
           <strong>🏛️ Und eine Partei?</strong>
           <p id="partei-intro" style="margin:.4rem 0"></p>
@@ -246,31 +259,29 @@
             <a class="btn green" href="https://www.wahl-o-mat.de" target="_blank" rel="noopener">Zum Wahl-O-Mat</a>
             <a class="btn ghost" href="https://www.bpb.de/themen/parteien/parteien-in-deutschland/" target="_blank" rel="noopener">Parteien im Überblick</a>
           </p>
-          <p class="small" style="margin:.4rem 0 0"><strong>So klappt der Einstieg:</strong> Auf der Website der Partei findest du deinen Ortsverband. Die meisten Treffen sind offen für Gäste. Geh einfach einmal hin, ohne Verpflichtung. Eine Partei muss nicht in allem perfekt zu dir passen.</p>
+          <p class="small" style="margin:.4rem 0 0"><strong>So klappt der Einstieg:</strong> Auf der Website der Partei findest du deinen Ortsverband. Die meisten Treffen sind offen für Gäste. Geh einfach einmal hin, ohne Verpflichtung.</p>
         </div>
-        <div class="row">
-          <button class="btn ghost" onclick="startQuiz()">Nochmal</button>
-          <button class="btn green" onclick="waehle(ergebnisKey)">Weiter</button>
-        </div>
+        <div class="row"><button class="btn ghost" onclick="startQuiz()">Nochmal</button></div>
       </div>
 
-      <!-- Unterstützungsart -->
+      <!-- Art der Unterstützung -->
       <div class="step hidden" id="s-art">
         <p class="eyebrow" id="art-org"></p>
         <h2>Wie möchtest du helfen?</h2>
         <p class="muted">Beides ist wertvoll. Wähle, was gerade besser in dein Leben passt.</p>
         <div class="two">
-          <button class="path" onclick="setArt('mitglied')">
-            <span class="ico">🤝</span>
-            <span><strong>Mitglied werden</strong>
-            <span class="desc">Du unterstützt die Arbeit dauerhaft und gibst ihr mehr Gewicht. Wenig Aufwand, große Wirkung.</span></span>
-          </button>
-          <button class="path" onclick="setArt('ehrenamt')">
+          <button class="path" id="btn-ehrenamt" onclick="setArt('ehrenamt')">
             <span class="ico">🙋</span>
             <span><strong>Ehrenamtlich mithelfen</strong>
-            <span class="desc">Du bringst deine Zeit ein, vor Ort oder online. Wir fragen, was es bei ihnen gerade zu tun gibt.</span></span>
+            <span class="desc" id="art-ehrenamt-desc"></span></span>
+          </button>
+          <button class="path" onclick="setArt('mitglied')">
+            <span class="ico">🤝</span>
+            <span><strong>Mitglied oder Förderer werden</strong>
+            <span class="desc">Du unterstützt die Arbeit dauerhaft und gibst ihr mehr Gewicht. Wenig Aufwand, große Wirkung.</span></span>
           </button>
         </div>
+        <p class="note small" id="art-hinweis" style="display:none"></p>
         <div class="row"><button class="btn ghost" onclick="go(zurueckZu)">Zurück</button></div>
       </div>
 
@@ -284,14 +295,7 @@
         <label for="f-ort">Deine Stadt</label>
         <input id="f-ort" type="text" autocomplete="address-level2" placeholder="z. B. Magdeburg">
         <div id="ehrenamt-felder">
-          <label for="f-zeit">Wie viel Zeit hast du ungefähr?</label>
-          <select id="f-zeit">
-            <option value="">Weiß ich noch nicht</option>
-            <option>ein paar Stunden im Monat</option>
-            <option>ein paar Stunden pro Woche</option>
-            <option>eher für einzelne Aktionen</option>
-          </select>
-          <label for="f-kann">Was machst du gern oder kannst du gut?</label>
+          <label for="f-kann">Was du gern machst oder gut kannst</label>
           <textarea id="f-kann" placeholder="z. B. mit Menschen reden, organisieren, schreiben, Social Media, Grafik …"></textarea>
         </div>
         <p class="recipient">Geht an: <strong id="mail-an"></strong></p>
@@ -314,20 +318,33 @@
         </div>
       </div>
 
-      <!-- Partei-Frage -->
-      <div class="step hidden" id="s-parteifrage">
-        <div class="progress"><div style="width:100%"></div></div>
-        <p class="small muted">Letzte Frage</p>
-        <p class="thesis">Könntest du dir auch vorstellen, in einer Partei mitzumachen?</p>
-        <p class="muted small">Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv, da macht schon eine Person mehr einen Unterschied. Du kannst das auch zusätzlich zu einer Organisation machen.</p>
-        <div class="answers">
-          <button onclick="parteiAntwort('ja')">Ja, gern</button>
-          <button onclick="parteiAntwort('vielleicht')">Vielleicht</button>
-          <button onclick="parteiAntwort('nein')">Eher nicht</button>
-        </div>
-        <div class="row"><button class="btn ghost" onclick="i=THESEN.length-1;renderThese();go('s-quiz')">Zurück</button></div>
-      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ================= WELT OHNE / MIT ================= -->
+<section class="page" id="welt" style="padding-top:8px">
+  <div class="wrap">
+    <div class="narrow" style="margin:0">
+      <p class="eyebrow">Ein Gedankenexperiment</p>
+      <h2>Stell dir vor, es gäbe sie nicht.</h2>
+      <p class="muted">Schalte um und sieh, was diese Organisationen und die vielen Menschen dahinter tatsächlich erreicht haben.</p>
+    </div>
+
+    <div class="switch" role="group" aria-label="Ansicht wechseln">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" id="btn-ohne" aria-pressed="true" onclick="setWelt(false)">Welt ohne sie</button>
+      <button type="button" id="btn-mit" aria-pressed="false" onclick="setWelt(true)">Welt mit ihnen</button>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="callout">
+      <p class="eyebrow" style="color:var(--sun)">Und jetzt du</p>
+      <h2>Hinter jeder dieser Geschichten stehen ganz normale Menschen.</h2>
+      <p>Menschen, die Radtouren leiten, Fahrpläne prüfen, Infostände machen, Wiki-Artikel schreiben oder Schulklassen begleiten. Und Mitglieder, deren Beiträge das alles möglich machen. Keine von ihnen musste vorher Expertin oder Politiker sein.</p>
+      <p>Du musst nicht laut sein und nicht alles wissen. Es reicht, wenn du anfängst.</p>
+      <div class="actions"><a class="btn sun" href="#mitmachen" onclick="go('s-wege')">Meinen ersten Schritt finden</a></div>
     </div>
   </div>
 </section>
@@ -336,108 +353,160 @@
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
-    <h4>Quellen zu den Beispielen</h4>
+    <h4>Quellen</h4>
     <ul id="quellen"></ul>
     <p>projekt8dezember ist ein privates Mitmach-Projekt. Es besteht keine Verbindung zu den genannten Organisationen. Diese Seite speichert keine Daten. Die E-Mail entsteht ausschließlich in deinem eigenen Mailprogramm.</p>
   </div>
 </footer>
-
 <script>
 /* =========================================================
    Organisationen
-   ohne/mit: Texte für das Gedankenexperiment
-   E-Mail-Adressen: aus den Einträgen im Lobbyregister des
-   Bundestags bzw. den Impressen der Organisationen
+   ehrenamt: was Ehrenamtliche dort konkret tun (null = keine
+   ehrenamtliche Mitarbeit gefunden, nur Mitglied/Förderer)
+   E-Mail-Adressen: Lobbyregister des Bundestags bzw. Impressum
    ========================================================= */
 const ORGS = {
+  adfc: {
+    name: "ADFC – Allgemeiner Deutscher Fahrrad-Club", kurz: "ADFC", c: "#e0752d", ico: "🚲",
+    thema: "Fahrrad, sichere Radwege, Touren",
+    ohne: "Geführte Radtouren, Fahrradcodierung gegen Diebstahl und Selbsthilfewerkstätten gäbe es in vielen Orten nicht. Und niemand würde der Stadt sagen, wo Radwege gefährlich sind.",
+    mit: "Der ADFC lebt vom Ehrenamt. Aktive leiten Radtouren, codieren Fahrräder gegen Diebstahl, betreiben Selbsthilfewerkstätten und mischen sich in die Verkehrsplanung ihrer Stadt ein.",
+    fact: "Fakt: Neue Aktive sind in den Arbeitsgruppen ausdrücklich willkommen, etwa für Verkehrspolitik, Kinder und Familien, Werkstatt oder IT.",
+    ehrenamt: "Radtouren leiten (nach einem Tourguide-Seminar), Fahrräder codieren, in der Selbsthilfewerkstatt schrauben, bei Verkehrspolitik oder IT mitarbeiten oder als Ordner:in bei Fahrraddemos helfen.",
+    email: "kontakt@adfc.de", web: "https://www.adfc.de", lokal: true
+  },
+  changing: {
+    name: "Changing Cities", kurz: "Changing Cities", c: "#c2367a", ico: "🏙️",
+    thema: "Lebenswerte Städte, Radentscheide, Kiezblocks, Schulstraßen",
+    ohne: "Berlin hätte kein Mobilitätsgesetz, und viele Straßen vor Schulen wären weiter Durchgangsverkehr statt sicherer Schulweg.",
+    mit: "Aus dem Berliner Volksentscheid Fahrrad entstand das erste Mobilitätsgesetz Deutschlands. 2024 waren bei Changing Cities über 1.300 Ehrenamtliche aktiv, es gab 66 Schulstraßen-Aktionen und 8 beschlossene Kiezblocks.",
+    fact: "Fakt: Wer mitmachen will, kann Stände betreuen, Schilder malen, in Arbeitsgruppen helfen oder eine eigene Initiative in seinem Viertel starten.",
+    ehrenamt: "Infostände betreuen, Flyer verteilen, Schilder und Transparente gestalten, Social Media, in einer Arbeitsgruppe mitarbeiten oder einen Radentscheid, Kiezblock oder eine Schulstraße im eigenen Viertel starten.",
+    email: "info@changing-cities.org", web: "https://changing-cities.org"
+  },
+  probahn: {
+    name: "Fahrgastverband PRO BAHN", kurz: "PRO BAHN", c: "#b8322f", ico: "🚆",
+    thema: "Bessere Busse und Bahnen, Stimme der Fahrgäste",
+    ohne: "Wenn Fahrpläne gekürzt oder Strecken geplant werden, säße niemand mit am Tisch, der selbst jeden Tag Bus und Bahn fährt.",
+    mit: "PRO BAHN arbeitet komplett ehrenamtlich. Die Aktiven sitzen in Gremien, reden mit Politik, Behörden und Verkehrsunternehmen und machen Druck für bessere Verbindungen, zum Beispiel für den Wiederaufbau stillgelegter Strecken.",
+    fact: "Fakt: Der Verband ist Träger des Bundespreises Verbraucherschutz und in Landes- und Regionalverbänden vor Ort organisiert.",
+    ehrenamt: "Im Regionalverband mitreden: Fahrpläne und Verbindungen prüfen, Probleme aus dem Alltag melden, Stellungnahmen mitschreiben, bei Treffen mit Verkehrsunternehmen dabei sein oder Social Media machen.",
+    email: "info@pro-bahn.de", web: "https://www.pro-bahn.de", lokal: true
+  },
   lobbycontrol: {
-    name: "LobbyControl", c: "#d1495b", ico: "🔍",
+    name: "LobbyControl", kurz: "LobbyControl", c: "#d1495b", ico: "🔍",
     thema: "Lobbyismus und Einfluss auf Gesetze",
     ohne: "Wer im Bundestag für Konzerne Lobbyarbeit macht und wie viel Geld dahintersteckt, bliebe im Dunkeln.",
-    mit: "Seit 2022 gibt es ein verpflichtendes Lobbyregister beim Bundestag, 2024 wurde es nachgeschärft. Seit Juni 2024 müssen Gesetzentwürfe der Regierung zeigen, wer wesentlich mitgeschrieben hat. LobbyControl hat dafür jahrelang Druck gemacht und prüft heute, ob die Regeln auch eingehalten werden.",
+    mit: "Seit 2022 gibt es ein verpflichtendes Lobbyregister beim Bundestag, 2024 wurde es nachgeschärft. Seit Juni 2024 müssen Gesetzentwürfe der Regierung zeigen, wer wesentlich mitgeschrieben hat. LobbyControl hat dafür jahrelang Druck gemacht und prüft, ob die Regeln eingehalten werden.",
     fact: "Fakt: Laut einer Auswertung fehlte dieser „Lobby-Fußabdruck“ im ersten Jahr in 93 Prozent der Fälle oder wurde verneint. Genau deshalb braucht es Leute, die hinschauen.",
-    text: "LobbyControl deckt auf, wie Konzerne Politik beeinflussen, und kämpft für klare Regeln. Recherche, Kampagnen und Bildungsarbeit, getragen von vielen Mitgliedern.",
+    ehrenamt: "Online in der Lobbypedia recherchieren und Artikel über Lobby-Akteure schreiben. In Berlin auch als „Lobby-Scout“ bei den lobbykritischen Stadtführungen.",
     email: "kontakt@lobbycontrol.de", web: "https://www.lobbycontrol.de"
   },
   fragdenstaat: {
-    name: "FragDenStaat", c: "#3a6ea5", ico: "📂",
+    name: "FragDenStaat", kurz: "FragDenStaat", c: "#3a6ea5", ico: "📂",
     thema: "Informationsfreiheit: Behörden müssen antworten",
     ohne: "Gutachten und Akten der Behörden blieben in den Schubladen, auch wenn sie uns alle betreffen.",
     mit: "Nach dem Informationsfreiheitsgesetz darf jede und jeder Behörden befragen, ganz ohne Begründung. Über FragDenStaat kam so ein staatliches Gutachten zu Krebsrisiken von Glyphosat ans Licht. Die Bundesregierung klagte per Urheberrecht dagegen und verlor am Ende vor dem Bundesgerichtshof.",
     fact: "Fakt: Mehr als die Hälfte aller Anfragen nach den Informationsfreiheitsgesetzen in Deutschland läuft über FragDenStaat.",
-    text: "FragDenStaat hilft allen, Behörden Fragen zu stellen, und klagt, wenn Behörden mauern. Ein Projekt der gemeinnützigen Open Knowledge Foundation.",
+    ehrenamt: "Sofort und ohne Anmeldung bei einem Verein: selbst Anfragen an Behörden stellen, zum Beispiel an deine Stadtverwaltung. Für Mithilfe im Projekt hat FragDenStaat eine eigene Ansprechperson für Freiwillige.",
     email: "info@fragdenstaat.de", web: "https://fragdenstaat.de"
   },
+  mehrdemokratie: {
+    name: "Mehr Demokratie", kurz: "Mehr Demokratie", c: "#4f772d", ico: "🗳️",
+    thema: "Mitbestimmung, Bürgerräte, Volksentscheide",
+    ohne: "Zwischen zwei Wahlen hätten Bürgerinnen und Bürger kaum etwas zu sagen.",
+    mit: "2023 setzte der Bundestag zum ersten Mal offiziell einen Bürgerrat ein. Zufällig geloste Menschen berieten über Ernährung. Mehr Demokratie hatte das jahrelang gefordert und hat ihn mitorganisiert. 2024 hatte ihre Verfassungsbeschwerde gegen das neue Wahlrecht teilweise Erfolg.",
+    fact: "Fakt: Es gibt Landesverbände in allen Bundesländern, auch in Sachsen-Anhalt. Dort wird mitgeredet, Unterschriften werden gesammelt und Infostände gemacht.",
+    ehrenamt: "Im Landesverband mitmachen: Unterschriften sammeln, Infostände betreuen, Veranstaltungen organisieren und bei Kampagnen für mehr Mitbestimmung in deinem Bundesland helfen.",
+    email: "info@mehr-demokratie.de", web: "https://www.mehr-demokratie.de", lokal: true
+  },
+  courage: {
+    name: "Schule ohne Rassismus – Schule mit Courage", kurz: "Schule ohne Rassismus", c: "#e09f1f", ico: "🏫",
+    thema: "Schulen gegen Rassismus und Diskriminierung",
+    ohne: "Kinder, die wegen ihres Namens, ihres Glaubens oder ihrer Hautfarbe ausgegrenzt werden, stünden oft allein da.",
+    mit: "Seit 1995 wächst das größte Schulnetzwerk Deutschlands. Rund 4.870 Schulen gehören dazu, etwa zwei Millionen Schüler:innen lernen dort. Aufgenommen wird eine Schule nur, wenn mindestens 70 Prozent aller Menschen dort zustimmen, sich gegen Diskriminierung einzusetzen.",
+    fact: "Fakt: Jede Courage-Schule hat eine Patin oder einen Paten. In manchen Ländern begleiten ehrenamtliche Teamer:innen die Schulen bei Projekten.",
+    ehrenamt: "Schulen bei Projekttagen begleiten, als ehrenamtliche:r Teamer:in Workshops mitgestalten oder als Pat:in eine Schule unterstützen. Über die Koordination in deinem Bundesland.",
+    email: "schule@aktioncourage.org", web: "https://www.schule-ohne-rassismus.org", lokal: true
+  },
   finanzwende: {
-    name: "Bürgerbewegung Finanzwende", c: "#2a7f62", ico: "🏦",
+    name: "Bürgerbewegung Finanzwende", kurz: "Finanzwende", c: "#2a7f62", ico: "🏦",
     thema: "Banken, Steuertricks, faire Finanzen",
     ohne: "Der größte Steuerskandal der Bundesrepublik wäre längst vergessen, und das Geld bliebe bei den Banken.",
-    mit: "Bei Cum-Ex ließen sich Investoren eine Steuer mehrfach erstatten, die nur einmal gezahlt wurde. Der Schaden liegt bei mindestens zehn Milliarden Euro. Anne Brorhilker, die als Staatsanwältin die Ermittlungen leitete, arbeitet heute bei Finanzwende, damit das Geld zurückgeholt und Finanzkriminalität besser verfolgt wird.",
+    mit: "Bei Cum-Ex ließen sich Investoren eine Steuer mehrfach erstatten, die nur einmal gezahlt wurde. Der Schaden liegt bei mindestens zehn Milliarden Euro. Anne Brorhilker, die als Staatsanwältin die Ermittlungen leitete, arbeitet heute bei Finanzwende, damit das Geld zurückgeholt wird.",
     fact: "Fakt: Gegründet 2018 von Gerhard Schick, damals noch Bundestagsabgeordneter.",
-    text: "Finanzwende macht Druck für ein Finanzsystem, das den Menschen dient und nicht umgekehrt. Konkrete Themen wie Rente, Geldanlage und Steuerbetrug.",
+    ehrenamt: null,
+    fachlich: "Finanzwende sucht keine Ehrenamtlichen im klassischen Sinn. Wer aber beruflich mit Banken, Versicherungen, Steuern oder Recht zu tun hat, kann sein Wissen inhaltlich einbringen.",
     email: "info@finanzwende.de", web: "https://www.finanzwende.de"
   },
   steuergerechtigkeit: {
-    name: "Netzwerk Steuergerechtigkeit", c: "#7a5c99", ico: "⚖️",
+    name: "Netzwerk Steuergerechtigkeit", kurz: "Netzwerk Steuergerechtigkeit", c: "#7a5c99", ico: "⚖️",
     thema: "Steuerflucht, Geldwäsche, versteckte Vermögen",
     ohne: "Niemand wüsste, wem die eigene Mietwohnung eigentlich gehört, oder ob dahinter Geldwäsche steckt.",
-    mit: "Engagierte aus dem Netzwerk haben 433 Firmen untersucht, die in Berlin Immobilien besitzen. Bei 135 davon fanden sie trotz aller Register keinen Menschen als Eigentümer. Solche Recherchen zeigen, wo Steuerflucht und Geldwäsche leicht gemacht werden, und landen als Stellungnahmen im Bundestag.",
+    mit: "Engagierte aus dem Netzwerk haben 433 Firmen untersucht, die in Berlin Immobilien besitzen. Bei 135 davon fanden sie trotz aller Register keinen Menschen als Eigentümer. Solche Recherchen zeigen, wo Steuerflucht und Geldwäsche leicht gemacht werden.",
     fact: "Fakt: Getragen von Gewerkschaften sowie kirchlichen und entwicklungspolitischen Gruppen.",
-    text: "Das Netzwerk Steuergerechtigkeit rechnet nach, wo Reiche und Konzerne sich vor Steuern drücken, und berät den Bundestag mit Fachwissen.",
+    ehrenamt: null,
     email: "info@netzwerk-steuergerechtigkeit.de", web: "https://www.netzwerk-steuergerechtigkeit.de"
   },
-  courage: {
-    name: "Schule ohne Rassismus – Schule mit Courage", c: "#e07a1f", ico: "🏫",
-    thema: "Schulen gegen Rassismus und Diskriminierung",
-    ohne: "Kinder, die wegen ihres Namens, ihres Glaubens oder ihrer Hautfarbe ausgegrenzt werden, stünden oft allein da.",
-    mit: "Seit 1995 wächst das größte Schulnetzwerk Deutschlands: Rund 4.870 Schulen gehören dazu, etwa zwei Millionen Schüler:innen lernen dort. Aufgenommen wird eine Schule nur, wenn mindestens 70 Prozent aller Menschen dort zustimmen, sich gegen Diskriminierung einzusetzen.",
-    fact: "Fakt: Jede Schule braucht eine Patin oder einen Paten. Und lokale Unterstützer:innen, die Projekte begleiten.",
-    text: "Das Netzwerk stärkt Schüler:innen, die sich an ihrer Schule gegen Rassismus und jede Form von Diskriminierung einsetzen. Getragen von Aktion Courage e. V.",
-    email: "schule@aktioncourage.org", web: "https://www.schule-ohne-rassismus.org"
-  },
   kiga: {
-    name: "Kreuzberger Initiative gegen Antisemitismus (KIgA)", c: "#1f8a9e", ico: "✡️",
+    name: "Kreuzberger Initiative gegen Antisemitismus (KIgA)", kurz: "KIgA", c: "#1f8a9e", ico: "✡️",
     thema: "Bildung gegen Antisemitismus",
     ohne: "Antisemitische Sprüche im Klassenzimmer blieben oft unwidersprochen, und Lehrkräfte wären damit allein.",
     mit: "Seit 2003 entwickelt die KIgA Bildungsangebote gegen Antisemitismus für Schulen, Jugendliche und Lehrkräfte. Der Präsident des Zentralrats der Juden würdigte ihre Arbeit als Beweis, dass der Kampf gegen Antisemitismus möglich ist.",
     fact: "Fakt: Ihre Arbeit hängt stark an Fördermitteln, und die sind nie sicher. Unterstützung von Einzelnen hilft hier besonders.",
-    text: "Die KIgA macht politische Bildung gegen Antisemitismus und andere Formen von Diskriminierung, besonders mit jungen Menschen.",
+    ehrenamt: null,
     email: "mail@kiga-berlin.org", web: "https://www.kiga-berlin.org"
-  },
-  mehrdemokratie: {
-    name: "Mehr Demokratie", c: "#4f772d", ico: "🗳️",
-    thema: "Mitbestimmung, Bürgerräte, Volksentscheide",
-    ohne: "Zwischen zwei Wahlen hätten Bürgerinnen und Bürger kaum etwas zu sagen.",
-    mit: "2023 setzte der Bundestag zum ersten Mal offiziell einen Bürgerrat ein. Zufällig geloste Menschen berieten über Ernährung. Mehr Demokratie hatte das jahrelang gefordert und hat ihn mitorganisiert. 2024 hatte ihre Verfassungsbeschwerde gegen das neue Wahlrecht teilweise Erfolg.",
-    fact: "Fakt: 1988 als kleine Initiative gestartet, mit dem Ziel, bundesweite Volksentscheide durchzusetzen. Daran arbeitet der Verein bis heute.",
-    text: "Mehr Demokratie setzt sich überparteilich für mehr Mitsprache ein: Bürgerräte, Volksentscheide und ein faires Wahlrecht.",
-    email: "info@mehr-demokratie.de", web: "https://www.mehr-demokratie.de"
   }
 };
 
-/* Aussagen. w = wie stark die Antwort für eine Organisation zählt */
-const THESEN = [
-  { t: "Ich möchte wissen, wer an unseren Gesetzen mitschreibt.", w: { lobbycontrol: 2, fragdenstaat: 1 } },
-  { t: "Behörden sollten offenlegen, was sie wissen, wenn Bürger:innen danach fragen.", w: { fragdenstaat: 2, lobbycontrol: 1 } },
-  { t: "Es ärgert mich, dass Banken mit Steuertricks Milliarden verdient haben.", w: { finanzwende: 2, steuergerechtigkeit: 1 } },
-  { t: "Wem Wohnungen und Firmen wirklich gehören, sollte kein Geheimnis sein.", w: { steuergerechtigkeit: 2, finanzwende: 1 } },
-  { t: "Kinder sollten schon in der Schule lernen, für andere einzustehen.", w: { courage: 2, kiga: 1 } },
-  { t: "Jüdinnen und Juden sollen in Deutschland sicher leben können. Dafür braucht es Aufklärung.", w: { kiga: 2, courage: 1 } },
-  { t: "Bürgerinnen und Bürger sollten öfter direkt mitentscheiden können.", w: { mehrdemokratie: 2, lobbycontrol: 1 } }
+/* Fragen zu Fähigkeiten und Interessen.
+   w = wie gut die Antwort zu den Aufgaben einer Organisation passt
+   kurz = Text, der bei „Das bin ich“ in die E-Mail übernommen wird */
+const FRAGEN = [
+  { t: "Ich komme leicht mit fremden Menschen ins Gespräch.", kurz: "mit Menschen ins Gespräch kommen",
+    w: { mehrdemokratie: 2, changing: 2, adfc: 1, courage: 1 } },
+  { t: "Ich recherchiere gern oder schreibe gern Texte.", kurz: "recherchieren und schreiben",
+    w: { lobbycontrol: 2, fragdenstaat: 2, probahn: 1, finanzwende: 1 } },
+  { t: "Ich arbeite gern mit Kindern und Jugendlichen.", kurz: "mit Kindern und Jugendlichen arbeiten",
+    w: { courage: 3, changing: 1, adfc: 1 } },
+  { t: "Ich bin gern mit dem Fahrrad unterwegs.", kurz: "Fahrradfahren",
+    w: { adfc: 3, changing: 2 } },
+  { t: "Ich fahre oft Bus und Bahn und habe Ideen, was besser laufen müsste.", kurz: "Bus und Bahn, Ideen für besseren Nahverkehr",
+    w: { probahn: 3, changing: 1 } },
+  { t: "Ich organisiere gern Treffen, Aktionen oder Veranstaltungen.", kurz: "Treffen und Aktionen organisieren",
+    w: { changing: 2, mehrdemokratie: 2, adfc: 1, courage: 1 } },
+  { t: "Ich schraube gern oder kenne mich mit Technik und Computern aus.", kurz: "Technik, Schrauben, IT",
+    w: { adfc: 3, fragdenstaat: 1 } },
+  { t: "Mich interessiert, wie Politik hinter den Kulissen funktioniert.", kurz: "verstehen, wie Politik funktioniert",
+    w: { lobbycontrol: 3, fragdenstaat: 1, mehrdemokratie: 1, probahn: 1 } },
+  { t: "Ich kenne mich mit Geld, Banken, Versicherungen oder Steuern aus.", kurz: "Wissen über Finanzen und Steuern",
+    w: { finanzwende: 3, steuergerechtigkeit: 1 } },
+  { t: "Ich gestalte gern: Schilder, Grafiken oder Beiträge für Social Media.", kurz: "Gestalten, Grafik, Social Media",
+    w: { changing: 2, adfc: 1, probahn: 1, mehrdemokratie: 1 } }
 ];
 
-/* Quellen für den Footer */
+/* Reihenfolge bei Gleichstand bzw. wenn keine Frage passt */
+const STANDARD = ["mehrdemokratie", "changing", "adfc", "probahn", "lobbycontrol", "courage", "fragdenstaat", "finanzwende", "kiga", "steuergerechtigkeit"];
+
 const QUELLEN = [
+  ["Siegmund zum Ministerpräsidenten gewählt (ZDFheute)", "https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html"],
+  ["Aktiv im ADFC: Arbeitsgruppen, Tourenleitung, Ordner:innen (ADFC Berlin)", "https://berlin.adfc.de/fileadmin/Gliederungen/Pedale/berlin/Flyer_Aktiv_im_ADFC_148x210__A5_ohne_Beschnitt__110225-1.pdf"],
+  ["Mitmachen beim ADFC: Codierung, Tourguide-Seminar (ADFC Ratingen)", "https://mettmann.adfc.de/fileadmin/Gliederungen/Pedale/ratingen/allgemeine_PDF_Dateien/Aktivitaetenabfrage.pdf"],
+  ["Jahresbericht 2024 (Changing Cities)", "https://changing-cities.org/wp-content/uploads/2025/12/Changing-Cities-Jahresbericht-2024_compressed.pdf"],
+  ["Ehrenamtliche Unterstützung (Changing Cities)", "https://changing-cities.org/ue/"],
+  ["Eintrag im Lobbyregister: PRO BAHN arbeitet ehrenamtlich (Bundestag)", "https://www.lobbyregister.bundestag.de/suche/R000289"],
+  ["Tätigkeitsbericht 2021 (PRO BAHN Bayern)", "https://www.bayern.landtag.de/fileadmin/lobbyregister/DEBYLT02CC/Fahrgastverband PRO BAHN Bayern - Tätigkeitsbericht 2021.pdf"],
+  ["Team, Lobbypedia und Lobby-Scouts (LobbyControl)", "https://lobbycontrol.de/initiative/der-lobbycontrol-vorstand"],
   ["Lobbyregister seit 2022, Reform 2024 (Landeszentrale für politische Bildung BW)", "https://www.lpb-bw.de/lobbyismus"],
   ["Ein Jahr exekutiver Fußabdruck (Verbraucherzentrale Bundesverband)", "https://www.vzbv.de/meldungen/alibi-fussspur-statt-echtem-exekutiven-fussabdruck"],
   ["FragDenStaat gewinnt im Streit um Glyphosat-Gutachten (netzpolitik.org)", "https://netzpolitik.org/2022/zensurheberrecht-fragdenstaat-gewinnt-im-streit-um-glyphosat-gutachten/"],
-  ["Cum-Ex: mindestens zehn Milliarden Euro Schaden (dpa, inFranken)", "https://www.infranken.de/deutschland/justiz-arbeitet-cum-ex-skandal-auf-art-5812845,PRINT"],
-  ["Anne Brorhilker wechselt zu Finanzwende (web.de)", "https://web.de/magazine/politik/brorhilker-bessere-bekaempfung-finanzkriminalitaet-39894780"],
-  ["Anonyme Immobilieneigentümer in Berlin (Berliner Mieterverein)", "https://www.berliner-mieterverein.de/magazin/online/mm0920/transparenzregister-gegen-das-versteckspiel-von-geldwaeschern-und-steuerhinterziehern-092023.htm"],
-  ["Rund 4.870 Courage-Schulen (Niedersächsisches Kultusministerium)", "https://www.mk.niedersachsen.de/startseite/aktuelles/presseinformationen/theodor-heuss-gymnasium-wolfenbuttel-wird-niedersachsens-500-schule-im-netzwerk-schule-ohne-rassismus-schule-mit-courage-246901.html"],
-  ["15 Jahre KIgA (Jüdische Allgemeine)", "https://www.juedische-allgemeine.de/unsere-woche/vom-kiez-in-die-welt"],
   ["Erster Bürgerrat des Bundestags (Jahresbericht Mehr Demokratie 2023)", "https://www.lobbyregister.bundestag.de/media/27/a4/482547/2024-05-24_jahresbericht-23_final.pdf"],
-  ["Siegmund zum Ministerpräsidenten gewählt (ZDFheute)", "https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html"]
+  ["Rund 4.870 Courage-Schulen (Niedersächsisches Kultusministerium)", "https://www.mk.niedersachsen.de/startseite/aktuelles/presseinformationen/theodor-heuss-gymnasium-wolfenbuttel-wird-niedersachsens-500-schule-im-netzwerk-schule-ohne-rassismus-schule-mit-courage-246901.html"],
+  ["Ehrenamtliche Teamer:innen bei Schule ohne Rassismus (Niedersachsen)", "https://bvj.nibis.de/uploads/2medfach/files/AG_Der_aktivCoach.pdf"],
+  ["Mitmachen bei Finanzwende", "https://www.finanzwende.de/mitmachen"],
+  ["Cum-Ex: mindestens zehn Milliarden Euro Schaden (dpa, inFranken)", "https://www.infranken.de/deutschland/justiz-arbeitet-cum-ex-skandal-auf-art-5812845,PRINT"],
+  ["Anonyme Immobilieneigentümer in Berlin (Berliner Mieterverein)", "https://www.berliner-mieterverein.de/magazin/online/mm0920/transparenzregister-gegen-das-versteckspiel-von-geldwaeschern-und-steuerhinterziehern-092023.htm"],
+  ["15 Jahre KIgA (Jüdische Allgemeine)", "https://www.juedische-allgemeine.de/unsere-woche/vom-kiez-in-die-welt"]
 ];
 
 /* ================= Gedankenexperiment ================= */
@@ -447,11 +516,8 @@ function renderCards() {
     const el = document.createElement("article");
     el.className = "card";
     el.style.setProperty("--c", o.c);
-    el.innerHTML = `
-      <div class="head"><span class="ico"></span><span class="org"></span></div>
-      <p class="ohne"></p>
-      <p class="mit"></p>
-      <p class="fact"></p>`;
+    el.innerHTML = `<div class="head"><span class="ico"></span><span class="org"></span></div>
+      <p class="ohne"></p><p class="mit"></p><p class="fact"></p>`;
     el.querySelector(".ico").textContent = o.ico;
     el.querySelector(".org").textContent = o.name;
     el.querySelector(".ohne").textContent = o.ohne;
@@ -460,12 +526,11 @@ function renderCards() {
     fact.textContent = o.fact + " ";
     const a = document.createElement("a");
     a.href = "#mitmachen"; a.textContent = "Hier mitmachen →";
-    a.onclick = e => { e.preventDefault(); direktWaehlen(key); };
+    a.onclick = e => { e.preventDefault(); zurueckZu = "s-wege"; waehle(key); };
     fact.appendChild(a);
     box.appendChild(el);
   }
 }
-
 function setWelt(mit) {
   document.body.classList.toggle("mit", mit);
   document.getElementById("btn-ohne").setAttribute("aria-pressed", !mit);
@@ -473,15 +538,14 @@ function setWelt(mit) {
   movePill();
 }
 function movePill() {
-  const active = document.body.classList.contains("mit") ? "btn-mit" : "btn-ohne";
-  const b = document.getElementById(active);
+  const b = document.getElementById(document.body.classList.contains("mit") ? "btn-mit" : "btn-ohne");
   const pill = document.querySelector(".switch .pill");
   pill.style.left = b.offsetLeft + "px";
   pill.style.width = b.offsetWidth + "px";
 }
 window.addEventListener("resize", movePill);
 
-/* ================= Navigation im Mitmach-Bereich ================= */
+/* ================= Navigation ================= */
 const $ = id => document.getElementById(id);
 function go(id) {
   document.querySelectorAll(".step").forEach(s => s.classList.toggle("hidden", s.id !== id));
@@ -489,40 +553,69 @@ function go(id) {
 }
 
 /* ================= Quiz ================= */
-let i = 0, antworten = [], ergebnisKey = null, altKey = null, gewaehlt = null, art = null, zurueckZu = "s-wege";
+let i = 0, antworten = [], zeit = null, partei = "nein";
+let ergebnisKey = null, gewaehlt = null, art = null, zurueckZu = "s-wege";
 
-function startQuiz() { i = 0; antworten = []; renderThese(); go("s-quiz"); }
+function startQuiz() { i = 0; antworten = []; zeit = null; renderThese(); go("s-quiz"); }
 function renderThese() {
-  $("these").textContent = THESEN[i].t;
-  $("nr").textContent = `Aussage ${i + 1} von ${THESEN.length}`;
-  $("bar").style.width = (i / THESEN.length * 100) + "%";
+  $("these").textContent = FRAGEN[i].t;
+  $("nr").textContent = `Frage ${i + 1} von ${FRAGEN.length}`;
+  $("bar").style.width = (i / (FRAGEN.length + 2) * 100) + "%";
 }
 function antworte(v) {
   antworten[i] = v;
-  if (i < THESEN.length - 1) { i++; renderThese(); } else go("s-parteifrage");
+  if (i < FRAGEN.length - 1) { i++; renderThese(); } else go("s-zeit");
 }
 function zurueck() { if (i > 0) { i--; renderThese(); } else go("s-wege"); }
-
-let partei = "nein";
+function setZeit(z) { zeit = z; go("s-parteifrage"); }
 function parteiAntwort(a) { partei = a; ergebnis(); }
 
 function ergebnis() {
   const p = {};
   Object.keys(ORGS).forEach(k => p[k] = 0);
-  THESEN.forEach((t, n) => { for (const [k, w] of Object.entries(t.w)) p[k] += w * (antworten[n] ?? 0); });
-  const s = Object.keys(ORGS).sort((a, b) => p[b] - p[a]);
-  ergebnisKey = s[0]; altKey = s[1];
-  const o = ORGS[ergebnisKey];
+  FRAGEN.forEach((f, n) => { for (const [k, w] of Object.entries(f.w)) p[k] += w * (antworten[n] ?? 0); });
+
+  // Wer Zeit hat, bekommt nur Organisationen, die wirklich Ehrenamtliche suchen
+  let kandidaten = STANDARD.filter(k => zeit === "kaum" || ORGS[k].ehrenamt);
+  kandidaten.sort((a, b) => (p[b] - p[a]) || (STANDARD.indexOf(a) - STANDARD.indexOf(b)));
+  const [top, ...rest] = kandidaten;
+  ergebnisKey = top;
+  const o = ORGS[top];
+
+  const nichts = Object.values(p).every(x => x === 0);
+  $("erg-titel").textContent = zeit === "kaum" ? "Das könntest du unterstützen." : "Hier wirst du gebraucht.";
+  $("erg-intro").textContent = nichts
+    ? "Du musst nichts Besonderes können, um mitzumachen. Diese Organisationen freuen sich über jede Hilfe."
+    : zeit === "kaum"
+      ? "Auch ohne viel Zeit kannst du viel bewirken: Als Mitglied gibst du der Arbeit dauerhaft Kraft. Diese Organisationen passen zu dem, was dir wichtig ist."
+      : "Diese Organisationen suchen ehrenamtlich genau das, was du gern machst.";
+
   $("match").style.setProperty("--c", o.c);
-  $("res-name").textContent = o.name;
+  $("res-name").textContent = o.ico + " " + o.name;
   $("res-thema").textContent = o.thema;
-  $("res-text").textContent = o.text;
+  $("res-rolle").textContent = o.ehrenamt || o.fachlich || "Mit einer Mitgliedschaft oder regelmäßigen Spende sicherst du ihre Arbeit.";
   $("res-link").href = o.web;
-  $("res-alt").textContent = ORGS[altKey].name;
+
+  const alts = $("alts");
+  alts.innerHTML = "";
+  rest.slice(0, 2).forEach(k => {
+    const a = ORGS[k];
+    const b = document.createElement("button");
+    b.className = "path alt";
+    b.style.setProperty("--c", a.c);
+    b.innerHTML = `<span class="ico"></span><span><strong></strong><span class="desc"></span></span>`;
+    b.querySelector(".ico").textContent = a.ico;
+    b.querySelector("strong").textContent = a.name;
+    b.querySelector(".desc").textContent = a.ehrenamt || a.thema;
+    b.onclick = () => waehle(k);
+    alts.appendChild(b);
+  });
+
   $("partei-box").style.display = partei === "nein" ? "none" : "block";
   $("partei-intro").textContent = partei === "ja"
-    ? "Super, das ist ein starker Schritt. Du kannst beides machen: dich bei einer Organisation engagieren und in einer Partei mitreden."
+    ? "Super, das ist ein starker Schritt. Du kannst beides machen: dich in einer Organisation engagieren und in einer Partei mitreden."
     : "Kein Druck. Schau dir einfach mal an, welche Partei dir nahe ist. Ein unverbindlicher Besuch beim Ortsverband ist schon ein guter Anfang.";
+
   zurueckZu = "s-ergebnis";
   go("s-ergebnis");
 }
@@ -531,31 +624,43 @@ function ergebnis() {
 function startSchnell() {
   const box = $("schnell-liste");
   box.innerHTML = "";
-  for (const [key, o] of Object.entries(ORGS)) {
+  for (const key of STANDARD) {
+    const o = ORGS[key];
     const b = document.createElement("button");
     b.className = "path";
     b.innerHTML = `<span class="ico"></span><span><strong></strong><span class="desc"></span></span>`;
     b.querySelector(".ico").textContent = o.ico;
     b.querySelector("strong").textContent = o.thema;
-    b.querySelector(".desc").textContent = o.name;
+    b.querySelector(".desc").textContent = o.name + (o.ehrenamt ? "" : " · Unterstützung als Mitglied");
     b.onclick = () => { zurueckZu = "s-schnell"; waehle(key); };
     box.appendChild(b);
   }
   go("s-schnell");
 }
-function direktWaehlen(key) { zurueckZu = "s-wege"; waehle(key); }
 
 /* ================= Art der Unterstützung ================= */
 function waehle(key) {
   gewaehlt = key;
-  $("art-org").textContent = ORGS[key].name;
+  const o = ORGS[key];
+  $("art-org").textContent = o.name;
+  const btn = $("btn-ehrenamt");
+  btn.disabled = !o.ehrenamt;
+  $("art-ehrenamt-desc").textContent = o.ehrenamt || "Hier arbeiten vor allem Fachleute. Ehrenamtliche Mitarbeit ist kaum vorgesehen.";
+  const hinweis = $("art-hinweis");
+  if (!o.ehrenamt) {
+    hinweis.style.display = "block";
+    hinweis.textContent = o.fachlich || "Am meisten hilfst du hier als Mitglied oder mit einer regelmäßigen Spende. Wenn du lieber selbst anpacken willst, schau dir die anderen Organisationen an.";
+  } else hinweis.style.display = "none";
   go("s-art");
 }
 function setArt(a) {
   art = a;
   const o = ORGS[gewaehlt];
-  $("mail-titel").textContent = a === "mitglied" ? `Mitglied werden bei ${o.name}` : `Mithelfen bei ${o.name}`;
+  $("mail-titel").textContent = a === "mitglied" ? `Unterstützen: ${o.kurz}` : `Mithelfen bei ${o.kurz}`;
   $("ehrenamt-felder").style.display = a === "ehrenamt" ? "block" : "none";
+  // Stärken aus dem Quiz vorausfüllen
+  const staerken = FRAGEN.filter((f, n) => antworten[n] === 1).map(f => f.kurz);
+  if (staerken.length && !$("f-kann").value) $("f-kann").value = staerken.join(", ");
   $("mail-an").textContent = o.email;
   go("s-mail");
 }
@@ -565,20 +670,22 @@ function sendeMail() {
   const o = ORGS[gewaehlt];
   const name = $("f-name").value.trim();
   const ort = $("f-ort").value.trim();
-  const zeit = $("f-zeit").value;
   const kann = $("f-kann").value.trim();
   let betreff, body = "Hallo liebes Team,\n\n";
 
   if (art === "mitglied") {
-    betreff = "Ich möchte Mitglied werden";
-    body += "ich habe von eurer Arbeit erfahren und möchte sie gern dauerhaft unterstützen, als Mitglied oder Fördermitglied.\n\n" +
+    betreff = "Ich möchte euch unterstützen";
+    body += "ich habe von eurer Arbeit erfahren und möchte sie gern dauerhaft unterstützen, zum Beispiel als Mitglied oder Fördermitglied.\n\n" +
             "Könnt ihr mir sagen, wie das bei euch funktioniert?\n\n";
   } else {
     betreff = "Ich möchte ehrenamtlich mithelfen";
-    body += "ich habe von eurer Arbeit erfahren und würde gern ehrenamtlich mithelfen. Ich bin neu in dem Thema, aber motiviert.\n\n";
-    if (zeit) body += `Zeitlich passt mir ${zeit}.\n`;
-    if (kann) body += `Was ich gern mache oder gut kann: ${kann}\n`;
-    if (ort) body += `Ich wohne in ${ort}. Gibt es dort eine Gruppe oder kann ich online helfen?\n`;
+    body += "ich habe von eurer Arbeit erfahren und würde gern ehrenamtlich mithelfen. Ich bin neu dabei, aber motiviert.\n\n";
+    if (zeit === "ab") body += "Zeitlich passt mir am besten, ab und zu bei einzelnen Aktionen dabei zu sein.\n";
+    if (zeit === "regel") body += "Ich kann mir vorstellen, regelmäßig ein paar Stunden im Monat mitzumachen.\n";
+    if (kann) body += `Was ich gern mache oder gut kann: ${kann}.\n`;
+    if (ort) body += o.lokal
+      ? `Ich wohne in ${ort}. Könnt ihr mich an die Gruppe vor Ort weiterleiten?\n`
+      : `Ich wohne in ${ort}. Gibt es dort etwas oder kann ich online helfen?\n`;
     body += "\nWas wäre ein guter Einstieg für mich?\n\n";
   }
   body += "Viele Grüße";
@@ -592,19 +699,20 @@ function sendeMail() {
 
 /* ================= Teilen ================= */
 function teilen() {
-  const data = { title: "projekt8dezember", text: "Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in einer Minute deinen ersten Schritt.", url: location.href.split("#")[0] };
+  const data = { title: "projekt8dezember", text: "Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in zwei Minuten heraus, wo du gebraucht wirst.", url: location.href.split("#")[0] };
   if (navigator.share) { navigator.share(data).catch(() => {}); }
-  else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(() => alertLeise("Link kopiert")); }
-}
-function alertLeise(txt) {
-  const b = document.querySelector("#s-fertig .btn.green");
-  const alt = b.textContent; b.textContent = txt;
-  setTimeout(() => b.textContent = alt, 1800);
+  else if (navigator.clipboard) {
+    navigator.clipboard.writeText(data.url).then(() => {
+      const b = document.querySelector("#s-fertig .btn.green");
+      const alt = b.textContent; b.textContent = "Link kopiert";
+      setTimeout(() => b.textContent = alt, 1800);
+    });
+  }
 }
 
 /* ================= Start ================= */
 renderCards();
-const ql = document.getElementById("quellen");
+const ql = $("quellen");
 for (const [t, u] of QUELLEN) {
   const li = document.createElement("li"), a = document.createElement("a");
   a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = t;
