@@ -191,17 +191,12 @@
           <button class="path" onclick="startQuiz()">
             <span class="ico">🧭</span>
             <span><strong>Ich nehme mir eine Minute</strong>
-            <span class="desc">Sieben kurze Aussagen. Danach zeigen wir dir, welche Organisation gut zu dir passt.</span></span>
+            <span class="desc">Sieben kurze Aussagen und eine Frage zu Parteien. Danach zeigen wir dir, was gut zu dir passt.</span></span>
           </button>
           <button class="path" onclick="startSchnell()">
             <span class="ico">⚡</span>
             <span><strong>Ich habe gerade kaum Zeit</strong>
             <span class="desc">Du wählst direkt eine Organisation aus. Zwei Klicks, fertig.</span></span>
-          </button>
-          <button class="path" onclick="go('s-partei')">
-            <span class="ico">🏛️</span>
-            <span><strong>Ich möchte in eine Partei</strong>
-            <span class="desc">Wie du die passende findest und wie der Einstieg funktioniert.</span></span>
           </button>
         </div>
       </div>
@@ -243,6 +238,16 @@
           <p class="small"><a id="res-link" target="_blank" rel="noopener">Website ansehen</a></p>
         </div>
         <p class="small muted">Auch passend für dich: <a href="#" id="res-alt" onclick="waehle(altKey);return false;"></a></p>
+        <div class="hint" id="partei-box" style="display:none">
+          <strong>🏛️ Und eine Partei?</strong>
+          <p id="partei-intro" style="margin:.4rem 0"></p>
+          <p style="margin:.4rem 0">Welche Partei zu dir passt, findest du am besten selbst heraus. Der Wahl-O-Mat vergleicht deine Positionen mit denen der Parteien. Die Bundeszentrale für politische Bildung hat außerdem Kurzporträts aller Bundestagsparteien.</p>
+          <p style="margin:.6rem 0 .4rem;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn green" href="https://www.wahl-o-mat.de" target="_blank" rel="noopener">Zum Wahl-O-Mat</a>
+            <a class="btn ghost" href="https://www.bpb.de/themen/parteien/parteien-in-deutschland/" target="_blank" rel="noopener">Parteien im Überblick</a>
+          </p>
+          <p class="small" style="margin:.4rem 0 0"><strong>So klappt der Einstieg:</strong> Auf der Website der Partei findest du deinen Ortsverband. Die meisten Treffen sind offen für Gäste. Geh einfach einmal hin, ohne Verpflichtung. Eine Partei muss nicht in allem perfekt zu dir passen.</p>
+        </div>
         <div class="row">
           <button class="btn ghost" onclick="startQuiz()">Nochmal</button>
           <button class="btn green" onclick="waehle(ergebnisKey)">Weiter</button>
@@ -309,15 +314,18 @@
         </div>
       </div>
 
-      <!-- Partei -->
-      <div class="step hidden" id="s-partei">
-        <p class="eyebrow">Parteien</p>
-        <h2>Mitreden, wo entschieden wird.</h2>
-        <p>Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv. Schon eine Person mehr macht dort einen Unterschied.</p>
-        <p>Welche Partei zu dir passt, entscheidest du selbst. Einen neutralen Überblick mit Kurzporträts aller Bundestagsparteien bietet die Bundeszentrale für politische Bildung.</p>
-        <p><a class="btn green" href="https://www.bpb.de/themen/parteien/parteien-in-deutschland/" target="_blank" rel="noopener">Parteien im Überblick (bpb)</a></p>
-        <div class="hint"><strong>So klappt der Einstieg:</strong> Auf der Website einer Partei findest du deinen Ortsverband. Die meisten Treffen sind offen für Gäste. Geh einfach einmal hin, ohne Verpflichtung. Eine Partei muss nicht in allem perfekt zu dir passen. Es reicht, wenn du mitreden möchtest.</div>
-        <div class="row"><button class="btn ghost" onclick="go('s-wege')">Zurück</button></div>
+      <!-- Partei-Frage -->
+      <div class="step hidden" id="s-parteifrage">
+        <div class="progress"><div style="width:100%"></div></div>
+        <p class="small muted">Letzte Frage</p>
+        <p class="thesis">Könntest du dir auch vorstellen, in einer Partei mitzumachen?</p>
+        <p class="muted small">Parteien leben von Mitgliedern. In vielen Ortsverbänden sind nur wenige Menschen aktiv, da macht schon eine Person mehr einen Unterschied. Du kannst das auch zusätzlich zu einer Organisation machen.</p>
+        <div class="answers">
+          <button onclick="parteiAntwort('ja')">Ja, gern</button>
+          <button onclick="parteiAntwort('vielleicht')">Vielleicht</button>
+          <button onclick="parteiAntwort('nein')">Eher nicht</button>
+        </div>
+        <div class="row"><button class="btn ghost" onclick="i=THESEN.length-1;renderThese();go('s-quiz')">Zurück</button></div>
       </div>
 
     </div>
@@ -491,9 +499,12 @@ function renderThese() {
 }
 function antworte(v) {
   antworten[i] = v;
-  if (i < THESEN.length - 1) { i++; renderThese(); } else ergebnis();
+  if (i < THESEN.length - 1) { i++; renderThese(); } else go("s-parteifrage");
 }
 function zurueck() { if (i > 0) { i--; renderThese(); } else go("s-wege"); }
+
+let partei = "nein";
+function parteiAntwort(a) { partei = a; ergebnis(); }
 
 function ergebnis() {
   const p = {};
@@ -508,6 +519,10 @@ function ergebnis() {
   $("res-text").textContent = o.text;
   $("res-link").href = o.web;
   $("res-alt").textContent = ORGS[altKey].name;
+  $("partei-box").style.display = partei === "nein" ? "none" : "block";
+  $("partei-intro").textContent = partei === "ja"
+    ? "Super, das ist ein starker Schritt. Du kannst beides machen: dich bei einer Organisation engagieren und in einer Partei mitreden."
+    : "Kein Druck. Schau dir einfach mal an, welche Partei dir nahe ist. Ein unverbindlicher Besuch beim Ortsverband ist schon ein guter Anfang.";
   zurueckZu = "s-ergebnis";
   go("s-ergebnis");
 }
