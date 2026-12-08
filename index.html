@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>projekt8dezember – Dein erster Schritt</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#2f6f5e;--accent-soft:#e8f1ee;--line:#dfe3ea;--warm:#fdf6e3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  main{max-width:660px;margin:0 auto;padding:24px 16px 64px}
+  header{text-align:center;padding:16px 0 4px}
+  header h1{font-size:1.7rem;margin:.2rem 0}
+  header p{color:var(--muted);margin:.3rem 0}
+  .card{background:var(--card);border-radius:16px;padding:28px 24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-top:20px}
+  section.hidden{display:none}
+  h2{margin:.2rem 0 .6rem;font-size:1.35rem}
+  h3{margin:1rem 0 .3rem;font-size:1.05rem}
+  p{margin:.5rem 0}
+  .small{font-size:.88rem;color:var(--muted)}
+  .progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
+  .progress>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-family:inherit}
+  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:space-between;align-items:center}
+  .paths{display:grid;gap:12px;margin-top:18px}
+  .path{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .path:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .path strong{display:block;font-size:1.05rem}
+  .path span{color:var(--muted);font-size:.92rem}
+  .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .answers button{padding:14px 6px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-size:.98rem;color:var(--ink);font-family:inherit}
+  .answers button:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .thesis{font-size:1.25rem;font-weight:600;margin:.4rem 0 0}
+  .info{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.95rem}
+  .warm{background:var(--warm);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.95rem}
+  .org{border-left:4px solid var(--accent);padding:4px 14px;margin:16px 0}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600}
+  label{display:block;margin-top:14px;font-weight:600}
+  input{width:100%;padding:10px;border:1px solid #c9ced8;border-radius:10px;font:inherit;margin-top:4px}
+  ul.links{padding-left:0;list-style:none;margin:10px 0}
+  ul.links li{padding:10px 0;border-bottom:1px solid var(--line)}
+  ul.links li:last-child{border-bottom:0}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+  @media (max-width:480px){.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>projekt8dezember</h1>
+    <p>Du musst kein Experte sein. Du musst nur anfangen.</p>
+  </header>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <h2>Hey, schön, dass du hier bist.</h2>
+    <p>Vielleicht denkst du manchmal: „Da müsste sich eigentlich mal was ändern.“ Und dann denkst du: „Aber was kann ich schon tun? Ich kenn mich da nicht aus.“</p>
+    <p>Das ist völlig normal. Die allermeisten Menschen, die sich engagieren, haben am Anfang genau so gedacht. Niemand verlangt von dir, dass du Expertin oder Politiker bist. Ein freundlicher Satz an die richtige Stelle reicht als Anfang.</p>
+    <div class="info">
+      <strong>Wähle, wie viel Zeit du hast:</strong>
+    </div>
+    <div class="paths">
+      <button class="path" onclick="startQuiz()">
+        <strong>Ich nehme mir 1 Minute</strong>
+        <span>Sechs kurze Aussagen. Am Ende bekommst du eine Organisation, die gut zu dir passt.</span>
+      </button>
+      <button class="path" onclick="startSchnell()">
+        <strong>Ich habe gerade kaum Zeit</strong>
+        <span>Du wählst direkt eine Organisation aus und schickst die Mail in zwei Klicks.</span>
+      </button>
+      <button class="path" onclick="show('partei')">
+        <strong>Ich möchte in eine Partei</strong>
+        <span>Eine neutrale Übersicht der großen Parteien. Die Entscheidung triffst du selbst.</span>
+      </button>
+    </div>
+    <div class="warm">
+      <strong>Kosten:</strong> Mitmachen ist bei den Organisationen kostenlos, zum Beispiel über den Newsletter oder eine Aktion. Wer möchte, kann Fördermitglied werden. Den Betrag legst du meist selbst fest, üblich sind ein paar Euro im Monat. Bei Parteien hängt der Beitrag meist vom Einkommen ab und steht auf deren Website.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="small" id="nr"></div>
+    <p class="thesis" id="these"></p>
+    <div class="answers">
+      <button onclick="antworte('ja')">Stimme zu</button>
+      <button onclick="antworte('teils')">Teils, teils</button>
+      <button onclick="antworte('nein')">Stimme nicht zu</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="zurueck()">Zurück</button>
+      <span class="small">Es gibt keine falsche Antwort.</span>
+    </div>
+  </section>
+
+  <!-- SCHNELL-WAHL -->
+  <section id="schnell" class="card hidden">
+    <h2>Okay, kurz und knapp.</h2>
+    <p>Wähle die Organisation, die dich am meisten anspricht. Du musst nicht lange überlegen. Du kannst jederzeit wieder wechseln.</p>
+    <div class="paths" id="schnell-liste"></div>
+    <div class="row">
+      <button class="btn ghost" onclick="show('start')">Zurück</button>
+    </div>
+  </section>
+
+  <!-- ERGEBNIS -->
+  <section id="result" class="card hidden">
+    <h2>Dein Einstieg könnte so aussehen:</h2>
+    <div class="org">
+      <span class="badge">Bester Match</span>
+      <h2 id="res-org" style="margin-top:8px"></h2>
+      <p class="small" id="res-thema"></p>
+      <p id="res-warum"></p>
+      <p class="small" id="res-hinweis"></p>
+    </div>
+    <p class="small">Auch spannend für dich: <span id="res-alt"></span></p>
+    <div class="warm">
+      <strong>Vor Ort?</strong> Viele Städte haben einen Mieterverein, der zum Deutschen Mieterbund gehört. Dort kannst du dich engagieren und bekommst gleichzeitig Hilfe bei deinem eigenen Thema.
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="startQuiz()">Nochmal</button>
+      <button class="btn" onclick="zumMail(ergebnisKey)">Ich mach den ersten Schritt</button>
+    </div>
+  </section>
+
+  <!-- PARTEI -->
+  <section id="partei" class="card hidden">
+    <h2>Parteien: die Wahl liegt bei dir.</h2>
+    <p>Wir empfehlen dir keine Partei. Schau dir in Ruhe an, wofür sie stehen, und entscheide selbst. Auf den Websites findest du Programme und den Weg zum Beitritt.</p>
+    <ul class="links">
+      <li><strong>AfD</strong> – <a href="https://www.afd.de" target="_blank" rel="noopener">afd.de</a></li>
+      <li><strong>CDU</strong> – <a href="https://www.cdu.de" target="_blank" rel="noopener">cdu.de</a></li>
+      <li><strong>CSU</strong> – <a href="https://www.csu.de" target="_blank" rel="noopener">csu.de</a></li>
+      <li><strong>Die Grünen</strong> – <a href="https://www.gruene.de" target="_blank" rel="noopener">gruene.de</a></li>
+      <li><strong>Die Linke</strong> – <a href="https://www.die-linke.de" target="_blank" rel="noopener">die-linke.de</a></li>
+      <li><strong>FDP</strong> – <a href="https://www.fdp.de" target="_blank" rel="noopener">fdp.de</a></li>
+      <li><strong>SPD</strong> – <a href="https://www.spd.de" target="_blank" rel="noopener">spd.de</a></li>
+    </ul>
+    <div class="info">
+      <strong>Tipp:</strong> Eine Partei muss nicht die perfekte sein. Es reicht, wenn du in Teilen zustimmst und Lust hast, mitzureden. Auch ein Besuch bei einem offenen Ortstreffen ist ein guter erster Schritt, ganz ohne Verpflichtung.
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="show('start')">Zurück</button>
+    </div>
+  </section>
+
+  <!-- MAIL -->
+  <section id="mail" class="card hidden">
+    <h2 id="mail-titel"></h2>
+    <p>Wir bereiten dir eine freundliche Nachricht vor. Du kannst sie in deinem Mailprogramm noch ändern, bevor du sie abschickst. Du musst nichts Kluges schreiben.</p>
+    <label for="name">Dein Vorname (optional)</label>
+    <input id="name" type="text" placeholder="z. B. Anna">
+    <label for="ort">Deine Stadt (optional)</label>
+    <input id="ort" type="text" placeholder="z. B. Leipzig">
+    <p class="small">Empfänger: <span id="mail-an"></span></p>
+    <div class="row">
+      <button class="btn ghost" onclick="show('start')">Abbrechen</button>
+      <button class="btn" onclick="sendeMail()">E-Mail vorbereiten</button>
+    </div>
+  </section>
+
+  <!-- FERTIG -->
+  <section id="fertig" class="card hidden">
+    <h2>Geschafft. Das ist mehr, als die meisten tun.</h2>
+    <p>Dein Mailprogramm sollte sich jetzt mit einem fertigen Entwurf geöffnet haben. Schick ihn ab, wenn du magst. Wenn nicht, ist auch das okay. Du hast dich trotzdem informiert und einen Schritt gemacht.</p>
+    <div class="info">
+      <strong>Wenn du später mehr Zeit hast:</strong> Abonniere den Newsletter, komm zu einer Aktion oder teile diese Seite mit jemandem, der auch mal etwas tun möchte.
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="show('start')">Zurück zum Start</button>
+    </div>
+  </section>
+
+  <footer>
+    Ein privates Mitmach-Projekt. Es besteht keine Verbindung zu den genannten Organisationen oder Parteien.
+  </footer>
+</main>
+
+<script>
+  // Aussagen mit Gewichtung: je höher die Zahl, desto stärker zählt die Antwort für diese Organisation.
+  const THESEN = [
+    { text: "Banken und Finanzkonzerne sollten strenger kontrolliert werden.",
+      w: { finanzwende: 2, taxmenow: 1 } },
+    { text: "Lobbyisten sollten offenlegen müssen, wen sie in der Politik beeinflussen.",
+      w: { lobbycontrol: 2, mehrdemokratie: 1 } },
+    { text: "Sehr hohe Vermögen sollten stärker besteuert werden.",
+      w: { taxmenow: 2, steuergerechtigkeit: 1 } },
+    { text: "Steuerschlupflöcher und Steuerflucht sollten konsequent geschlossen werden.",
+      w: { steuergerechtigkeit: 2, lobbycontrol: 1 } },
+    { text: "Bürgerinnen und Bürger sollten bei wichtigen Fragen mitentscheiden können.",
+      w: { mehrdemokratie: 2 } },
+    { text: "Geldanlage und Altersvorsorge sollten für Normalverdienende einfacher und fairer werden.",
+      w: { finanzwende: 2 } }
+  ];
+
+  // Organisationen. E-Mail-Adressen vor der Veröffentlichung prüfen (siehe README).
+  const ORGS = {
+    finanzwende: {
+      name: "Bürgerbewegung Finanzwende", kurz: "Finanzwende",
+      thema: "Banken, Finanzmarkt, Geldanlage",
+      warum: "Konkrete Themen wie Mieten, Rente und Banken, sachlich erklärt. Die Bewegung wächst gerade stark, es ist also leicht, Anschluss zu finden.",
+      hinweis: "Der Verein ist nicht gemeinnützig, Beiträge sind also nicht von der Steuer absetzbar.",
+      email: "info@finanzwende.de"
+    },
+    lobbycontrol: {
+      name: "LobbyControl", kurz: "LobbyControl",
+      thema: "Einfluss von Konzernen auf die Politik",
+      warum: "Hier geht es um Recherche, Aufklärung und Kampagnen gegen verdeckten Lobbyismus. Dagegen ist fast jeder.",
+      hinweis: "Finanziert über Mitgliedsbeiträge sowie Spenden von Privatpersonen und Stiftungen.",
+      email: "info@lobbycontrol.de"
+    },
+    steuergerechtigkeit: {
+      name: "Netzwerk Steuergerechtigkeit", kurz: "Netzwerk Steuergerechtigkeit",
+      thema: "Steuerflucht und Vermögensverschleierung",
+      warum: "Fachlich fundiert und getragen von Gewerkschaften sowie kirchlichen und entwicklungspolitischen Gruppen.",
+      hinweis: "",
+      email: "info@netzwerk-steuergerechtigkeit.de"
+    },
+    taxmenow: {
+      name: "taxmenow", kurz: "taxmenow",
+      thema: "Reiche, die höhere Steuern für Reiche fordern",
+      warum: "Eine Initiative von Menschen mit viel Geld, die selbst mehr Steuern fordern. Das entkräftet den Neid-Vorwurf von vornherein.",
+      hinweis: "",
+      email: "info@taxmenow.de"
+    },
+    mehrdemokratie: {
+      name: "Mehr Demokratie", kurz: "Mehr Demokratie",
+      thema: "Volksentscheide, Bürgerräte",
+      warum: "Überparteilich und engagiert für mehr Mitbestimmung. Genau mit diesem Werkzeug werden Volksentscheide durchgesetzt.",
+      hinweis: "",
+      email: "info@mehr-demokratie.de"
+    }
+  };
+
+  const VAL = { ja: 1, teils: 0.5, nein: 0 };
+  let i = 0, antworten = [], ergebnisKey = null, gewaehlt = null;
+
+  const $ = s => document.querySelector(s);
+
+  function show(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
+    window.scrollTo(0, 0);
+  }
+
+  // Quiz
+  function startQuiz() {
+    i = 0; antworten = [];
+    show("quiz");
+    renderThese();
+  }
+
+  function renderThese() {
+    $("#these").textContent = THESEN[i].text;
+    $("#nr").textContent = `Aussage ${i + 1} von ${THESEN.length}`;
+    $("#bar").style.width = (i / THESEN.length * 100) + "%";
+  }
+
+  function antworte(v) {
+    antworten[i] = v;
+    if (i < THESEN.length - 1) { i++; renderThese(); }
+    else ergebnis();
+  }
+
+  function zurueck() {
+    if (i > 0) { i--; renderThese(); }
+    else show("start");
+  }
+
+  function ergebnis() {
+    const punkte = {};
+    Object.keys(ORGS).forEach(k => punkte[k] = 0);
+    THESEN.forEach((t, n) => {
+      const v = VAL[antworten[n]] ?? 0;
+      for (const [k, w] of Object.entries(t.w)) punkte[k] += w * v;
+    });
+    // Bei Gleichstand bleibt die Reihenfolge oben, also Finanzwende als Einstieg.
+    const sortiert = Object.keys(ORGS).sort((a, b) => punkte[b] - punkte[a]);
+    ergebnisKey = sortiert[0];
+    const o = ORGS[ergebnisKey];
+    const alt = ORGS[sortiert[1]];
+
+    $("#res-org").textContent = o.name;
+    $("#res-thema").textContent = o.thema;
+    $("#res-warum").textContent = o.warum;
+    $("#res-hinweis").textContent = o.hinweis;
+    $("#res-alt").textContent = `${alt.name} (${alt.thema})`;
+    show("result");
+  }
+
+  // Schnellweg
+  function startSchnell() {
+    const liste = $("#schnell-liste");
+    liste.innerHTML = "";
+    Object.keys(ORGS).forEach(key => {
+      const o = ORGS[key];
+      const b = document.createElement("button");
+      b.className = "path";
+      b.innerHTML = `<strong>${o.name}</strong><span>${o.thema}</span>`;
+      b.onclick = () => zumMail(key);
+      liste.appendChild(b);
+    });
+    show("schnell");
+  }
+
+  // Mail
+  function zumMail(key) {
+    gewaehlt = key;
+    const o = ORGS[key];
+    $("#mail-titel").textContent = `Mach mit bei ${o.kurz}`;
+    $("#mail-an").textContent = o.email;
+    show("mail");
+  }
+
+  function sendeMail() {
+    const o = ORGS[gewaehlt];
+    const name = $("#name").value.trim();
+    const ort = $("#ort").value.trim();
+    const betreff = "Ich möchte mitmachen";
+    let body = `Hallo ${o.kurz}-Team,\n\n` +
+      "ich habe mich auf projekt8dezember über eure Arbeit informiert und möchte aktiv werden. " +
+      "Ich bin noch neu in dem Thema, aber neugierig und motiviert.\n\n" +
+      "Wie kann ich einsteigen? Zum Beispiel über euren Newsletter, eine Aktion oder eine Gruppe in meiner Nähe.\n\n" +
+      "Vielen Dank und viele Grüße";
+    if (name || ort) body += "\n" + [name, ort ? `aus ${ort}` : ""].filter(Boolean).join(", ");
+    window.location.href = `mailto:${o.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(body)}`;
+    setTimeout(() => show("fertig"), 800);
+  }
+</script>
+</body>
+</html>
