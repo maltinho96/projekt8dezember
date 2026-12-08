@@ -117,6 +117,11 @@
   footer li{margin:4px 0}
 
   @media (max-width:640px){
+    .hero{padding:18px 0 64px}
+    .hero h1{margin:22px 0 12px;font-size:1.85rem}
+    .hero .lead{font-size:1rem}
+    .news{font-size:.92rem;padding:14px 16px;margin-top:18px}
+    .hero .actions{margin-top:20px}
     .answers,.two{grid-template-columns:1fr}
     .panel,.callout{padding:26px 20px}
     .hero h1{margin-top:40px}
@@ -144,7 +149,7 @@
       <span class="date">8. Dezember 2026</span>
     </div>
     <h1>Was wäre die Welt ohne all die Menschen, die <em>Gutes tun</em>?</h1>
-    <p class="lead">Menschen, die nachfragen, Radtouren leiten, für bessere Züge streiten oder mit Schulklassen über Rassismus reden. Meistens sieht man sie nicht. Aber ohne sie sähe unser Land anders aus.</p>
+    <p class="lead">Menschen, die Lebensmittel retten, mit Kindern lesen, Krötenzäune aufbauen, Falschmeldungen prüfen oder für bessere Züge streiten. Meistens sieht man sie nicht. Aber ohne sie sähe unser Land anders aus.</p>
     <div class="news">
       <strong>Heute</strong> hat der Landtag von Sachsen-Anhalt Ulrich Siegmund zum Ministerpräsidenten gewählt. Er ist der erste Ministerpräsident der AfD. Den Landesverband der Partei stuft der Verfassungsschutz Sachsen-Anhalt als gesichert rechtsextremistisch ein.<br><br>
       So ein Tag kann sich lähmend anfühlen. Vielleicht denkst du: Was soll ich da schon ausrichten? Mehr, als du glaubst. Und du brauchst dafür nichts, was du nicht schon kannst.
@@ -172,8 +177,8 @@
         <div class="paths">
           <button class="path" onclick="startQuiz()">
             <span class="ico">🧭</span>
-            <span><strong>Ich nehme mir zwei Minuten</strong>
-            <span class="desc">Zehn kurze Fragen zu dir, eine zu deiner Zeit, eine zu Parteien. Dann siehst du, wo du gebraucht wirst.</span></span>
+            <span><strong>Ich nehme mir drei Minuten</strong>
+            <span class="desc">17 kurze Fragen zu dir, eine zu deiner Zeit, eine zu Parteien. Dann siehst du, wo du gebraucht wirst.</span></span>
           </button>
           <button class="path" onclick="startSchnell()">
             <span class="ico">⚡</span>
@@ -298,10 +303,14 @@
           <label for="f-kann">Was du gern machst oder gut kannst</label>
           <textarea id="f-kann" placeholder="z. B. mit Menschen reden, organisieren, schreiben, Social Media, Grafik …"></textarea>
         </div>
-        <p class="recipient">Geht an: <strong id="mail-an"></strong></p>
+        <p class="recipient" id="mail-empf">Geht an: <strong id="mail-an"></strong></p>
+        <div class="note" id="link-box" style="display:none">
+          <strong>Hier läuft alles über die Gruppen vor Ort.</strong> Es gibt kein zentrales Postfach. Auf der Website findest du die Gruppe in deiner Nähe und ihre Kontaktdaten. Den Text unten kannst du einfach kopieren.
+          <textarea id="link-text" style="margin-top:10px" readonly></textarea>
+        </div>
         <div class="row">
           <button class="btn ghost" onclick="go('s-art')">Zurück</button>
-          <button class="btn green" onclick="sendeMail()">E-Mail vorbereiten ✉️</button>
+          <button class="btn green" id="btn-senden" onclick="sendeMail()">E-Mail vorbereiten ✉️</button>
         </div>
       </div>
 
@@ -310,7 +319,7 @@
         <p class="eyebrow">Geschafft</p>
         <h2>Danke. Genau so fängt es an.</h2>
         <p>Dein Mailprogramm sollte sich jetzt mit einem fertigen Entwurf geöffnet haben. Schick ihn ab, wenn es sich richtig anfühlt.</p>
-        <p class="muted">Falls sich nichts geöffnet hat: Schreib einfach selbst an <strong id="fertig-mail"></strong>. Ein, zwei Sätze reichen.</p>
+        <p class="muted">Falls sich nichts geöffnet hat, findest du den Kontakt hier: <strong id="fertig-mail"></strong>. Ein, zwei Sätze reichen.</p>
         <div class="note"><strong>Noch ein kleiner Schritt?</strong> Erzähl einer Person davon, die vielleicht auch gerade nicht weiß, was sie tun kann. Das ist oft der wirksamste Schritt von allen.</div>
         <div class="row">
           <button class="btn ghost" onclick="go('s-wege')">Noch eine Organisation</button>
@@ -366,6 +375,60 @@
    E-Mail-Adressen: Lobbyregister des Bundestags bzw. Impressum
    ========================================================= */
 const ORGS = {
+  tafel: {
+    name: "Die Tafeln", kurz: "Tafel", c: "#d97a1a", ico: "🥕",
+    thema: "Lebensmittel retten, Menschen in Not helfen",
+    ohne: "Jedes Jahr landeten Hunderttausende Tonnen guter Lebensmittel im Müll, während anderthalb Millionen Menschen nicht wissen, wie sie den Monat überstehen.",
+    mit: "975 Tafeln retten jedes Jahr rund 265.000 Tonnen Lebensmittel und versorgen etwa 1,5 Millionen Menschen. Das schaffen rund 75.000 Helfer:innen, 94 Prozent davon ehrenamtlich.",
+    fact: "Fakt: Ein Drittel der Tafeln sucht dringend Helfer:innen, besonders für Logistik, Abholung und Ausgabe.",
+    ehrenamt: "Lebensmittel bei Supermärkten abholen, sortieren, an der Ausgabe mit Menschen ins Gespräch kommen, fahren oder im Hintergrund organisieren. Feste Schichten, gut planbar.",
+    link: "https://www.tafel.de", linkText: "Tafel in deiner Nähe finden", lokal: true
+  },
+  omas: {
+    name: "Omas gegen Rechts", kurz: "Omas gegen Rechts", c: "#8e3b8e", ico: "🧶",
+    thema: "Lebenserfahrung gegen rechte Hetze",
+    ohne: "Auf Marktplätzen, in Schulen und Altenheimen würde niemand mit Lebenserfahrung und Strickmütze laut für Demokratie einstehen.",
+    mit: "Seit 2018 gibt es die Omas gegen Rechts in Deutschland. Der Verein hat über 8.000 Mitglieder, rund 60 Prozent davon sind in Regionalgruppen aktiv. Sie gehen auf Demos, aber auch in Schulen, Volkshochschulen und Altenheime.",
+    fact: "Fakt: Mitmachen dürfen alle, auch Männer und Jüngere. Und nicht jede muss auf die Straße: Es gibt auch Infostände, Gespräche und Bildungsarbeit.",
+    ehrenamt: "In einer Regionalgruppe mitmachen: Infostände, Gespräche auf dem Marktplatz, Besuche in Schulen oder Altenheimen, Mahnwachen. Lebenserfahrung ist das wichtigste Werkzeug.",
+    link: "https://omasgegenrechts-deutschland.org", linkText: "Gruppe in deiner Nähe finden", lokal: true
+  },
+  mentor: {
+    name: "MENTOR – Die Leselernhelfer", kurz: "MENTOR", c: "#2f7fbf", ico: "📖",
+    thema: "Kindern beim Lesenlernen helfen",
+    ohne: "Viele Kinder, die zu Hause niemanden zum Vorlesen haben, würden in der Schule einfach zurückbleiben.",
+    mit: "Rund 15.000 ehrenamtliche Lesementor:innen fördern etwa 19.000 Kinder an über 2.700 Schulen. Immer eins zu eins: eine Mentorin, ein Kind, einmal pro Woche.",
+    fact: "Fakt: Man wird vorher geschult. Lesestunden gibt es inzwischen auch online.",
+    ehrenamt: "Einmal pro Woche eine Stunde mit einem Kind lesen, mindestens ein Jahr lang. In der Schule oder online. Du wirst vorher geschult.",
+    link: "https://mentor-bundesverband.de/vereine/vereine-kontakte", linkText: "MENTOR-Verein in deiner Nähe finden", lokal: true
+  },
+  nabu: {
+    name: "NABU – Naturschutzbund", kurz: "NABU", c: "#3f8f3f", ico: "🐸",
+    thema: "Natur vor der Haustür schützen",
+    ohne: "Kein Krötenzaun im Frühjahr, keine Nistkästen, niemand, der Schutzgebiete im Blick behält.",
+    mit: "Rund 85.000 Ehrenamtliche engagieren sich beim NABU, organisiert in etwa 2.000 Gruppen vor Ort. Sie bauen Krötenzäune, führen Menschen durch die Natur, betreuen Schutzgebiete und machen Umweltbildung mit Kindern.",
+    fact: "Fakt: Der NABU sagt selbst: Trau dich, fang klein an, man wächst ins Ehrenamt hinein.",
+    ehrenamt: "Krötenzäune betreuen, Nistkästen bauen, Pflegeeinsätze draußen, naturkundliche Führungen, Kindergruppen oder Organisation in der Ortsgruppe.",
+    link: "https://www.nabu.de/aktiv-werden/engagieren/ehrenamtlich-aktiv-beim-nabu", linkText: "NABU-Gruppe vor Ort finden", lokal: true
+  },
+  faktenforum: {
+    name: "CORRECTIV.Faktenforum", kurz: "Faktenforum", c: "#c0392b", ico: "🔎",
+    thema: "Gemeinsam Falschmeldungen prüfen",
+    ohne: "Falschmeldungen im Familienchat würden einfach weitergeleitet, und kaum jemand wüsste, wie man sie prüft.",
+    mit: "Im Faktenforum prüfen Freiwillige gemeinsam mit Journalist:innen mögliche Falschbehauptungen und veröffentlichen die Ergebnisse. Über 2.500 Menschen haben sich schon registriert, im ersten Jahr entstanden über 100 Recherchen.",
+    fact: "Fakt: Journalistische Vorerfahrung ist nicht nötig. Es gibt Workshops und Lernangebote.",
+    ehrenamt: "Online und von zu Hause: mögliche Falschmeldungen melden, gemeinsam recherchieren und Quellen prüfen. Mit Anleitung durch Profis.",
+    email: "faktenforum@correctiv.org", web: "https://correctiv.org/faktenforum/"
+  },
+  startfriend: {
+    name: "Start with a Friend", kurz: "Start with a Friend", c: "#e05a47", ico: "🤝",
+    thema: "Tandems zwischen Neuangekommenen und Einheimischen",
+    ohne: "Viele Menschen, die neu in Deutschland sind, hätten keinen einzigen Kontakt außerhalb von Behörden und Unterkünften.",
+    mit: "Start with a Friend bringt Menschen mit und ohne Einwanderungsgeschichte in Tandems zusammen, passend nach Interessen. Laut DIW-Forschung verbessern Geflüchtete durch solche Mentorenprogramme ihr Deutsch und nehmen mehr am Leben teil.",
+    fact: "Fakt: Etwa fünf Stunden im Monat reichen. Das Tandem wird sechs Monate lang begleitet.",
+    ehrenamt: "Ein Tandem mit einem neu angekommenen Menschen: zusammen Kaffee trinken, Deutsch üben, die Stadt zeigen, bei Fragen helfen. Etwa fünf Stunden im Monat.",
+    link: "https://www.start-with-a-friend.de", linkText: "Für ein Tandem anmelden", lokal: true
+  },
   adfc: {
     name: "ADFC – Allgemeiner Deutscher Fahrrad-Club", kurz: "ADFC", c: "#e0752d", ico: "🚲",
     thema: "Fahrrad, sichere Radwege, Touren",
@@ -464,31 +527,54 @@ const ORGS = {
    kurz = Text, der bei „Das bin ich“ in die E-Mail übernommen wird */
 const FRAGEN = [
   { t: "Ich komme leicht mit fremden Menschen ins Gespräch.", kurz: "mit Menschen ins Gespräch kommen",
-    w: { mehrdemokratie: 2, changing: 2, adfc: 1, courage: 1 } },
-  { t: "Ich recherchiere gern oder schreibe gern Texte.", kurz: "recherchieren und schreiben",
-    w: { lobbycontrol: 2, fragdenstaat: 2, probahn: 1, finanzwende: 1 } },
+    w: { mehrdemokratie: 2, changing: 2, omas: 2, tafel: 1, startfriend: 1, adfc: 1 } },
+  { t: "Ich bin eher ruhig und arbeite lieber für mich, gern auch von zu Hause.", kurz: "ruhig und gründlich arbeiten, gern von zu Hause",
+    w: { faktenforum: 3, lobbycontrol: 2, fragdenstaat: 2 } },
+  { t: "Ich habe Geduld und kann gut zuhören.", kurz: "Geduld und Zuhören",
+    w: { mentor: 3, startfriend: 3, courage: 1, tafel: 1 } },
   { t: "Ich arbeite gern mit Kindern und Jugendlichen.", kurz: "mit Kindern und Jugendlichen arbeiten",
-    w: { courage: 3, changing: 1, adfc: 1 } },
+    w: { mentor: 3, courage: 3, nabu: 1, changing: 1 } },
+  { t: "Ich packe gern praktisch mit an, auch wenn es mal anstrengend ist.", kurz: "praktisch mit anpacken",
+    w: { tafel: 3, nabu: 2, adfc: 1 } },
+  { t: "Ich bin gern draußen in der Natur.", kurz: "draußen in der Natur sein",
+    w: { nabu: 4, adfc: 1 } },
   { t: "Ich bin gern mit dem Fahrrad unterwegs.", kurz: "Fahrradfahren",
-    w: { adfc: 3, changing: 2 } },
+    w: { adfc: 4, changing: 2 } },
   { t: "Ich fahre oft Bus und Bahn und habe Ideen, was besser laufen müsste.", kurz: "Bus und Bahn, Ideen für besseren Nahverkehr",
-    w: { probahn: 3, changing: 1 } },
+    w: { probahn: 4, changing: 1 } },
+  { t: "Ich gehe Dingen gern auf den Grund und merke schnell, wenn etwas nicht stimmt.", kurz: "Dingen auf den Grund gehen",
+    w: { faktenforum: 3, fragdenstaat: 2, lobbycontrol: 1 } },
+  { t: "Ich recherchiere gern oder schreibe gern Texte.", kurz: "recherchieren und schreiben",
+    w: { lobbycontrol: 2, fragdenstaat: 2, faktenforum: 2, probahn: 1 } },
+  { t: "Ich stehe für meine Überzeugung ein, auch wenn andere widersprechen.", kurz: "für Überzeugungen einstehen",
+    w: { omas: 3, mehrdemokratie: 1, changing: 1, courage: 1 } },
+  { t: "Mir ist wichtig, mich gegen Rassismus und Antisemitismus einzusetzen.", kurz: "Einsatz gegen Rassismus und Antisemitismus",
+    w: { courage: 3, omas: 3, startfriend: 1, faktenforum: 1, kiga: 3 } },
+  { t: "Ich lerne gern Menschen aus anderen Ländern kennen.", kurz: "Menschen aus anderen Ländern kennenlernen",
+    w: { startfriend: 4, tafel: 1, courage: 1 } },
   { t: "Ich organisiere gern Treffen, Aktionen oder Veranstaltungen.", kurz: "Treffen und Aktionen organisieren",
-    w: { changing: 2, mehrdemokratie: 2, adfc: 1, courage: 1 } },
+    w: { changing: 2, mehrdemokratie: 2, omas: 1, adfc: 1, nabu: 1 } },
   { t: "Ich schraube gern oder kenne mich mit Technik und Computern aus.", kurz: "Technik, Schrauben, IT",
-    w: { adfc: 3, fragdenstaat: 1 } },
+    w: { adfc: 2, fragdenstaat: 1, faktenforum: 1, probahn: 1 } },
   { t: "Mich interessiert, wie Politik hinter den Kulissen funktioniert.", kurz: "verstehen, wie Politik funktioniert",
     w: { lobbycontrol: 3, fragdenstaat: 1, mehrdemokratie: 1, probahn: 1 } },
   { t: "Ich kenne mich mit Geld, Banken, Versicherungen oder Steuern aus.", kurz: "Wissen über Finanzen und Steuern",
-    w: { finanzwende: 3, steuergerechtigkeit: 1 } },
-  { t: "Ich gestalte gern: Schilder, Grafiken oder Beiträge für Social Media.", kurz: "Gestalten, Grafik, Social Media",
-    w: { changing: 2, adfc: 1, probahn: 1, mehrdemokratie: 1 } }
+    w: { finanzwende: 3, steuergerechtigkeit: 1, tafel: 1 } }
 ];
 
 /* Reihenfolge bei Gleichstand bzw. wenn keine Frage passt */
-const STANDARD = ["mehrdemokratie", "changing", "adfc", "probahn", "lobbycontrol", "courage", "fragdenstaat", "finanzwende", "kiga", "steuergerechtigkeit"];
+const STANDARD = ["tafel", "mehrdemokratie", "omas", "mentor", "nabu", "changing", "adfc", "probahn", "startfriend", "faktenforum", "lobbycontrol", "courage", "fragdenstaat", "finanzwende", "kiga", "steuergerechtigkeit"];
 
 const QUELLEN = [
+  ["Jahresbericht 2024 (Tafel Deutschland)", "https://www.tafel.de/fileadmin/media/Publikationen/Jahresberichte/PDF/Tafel_Deutschland_Jahresbericht_24.pdf"],
+  ["Ein Drittel der Tafeln sucht Helfer:innen (web.de)", "https://web.de/magazine/politik/tafeln-lebensmittel-rationieren-38442094"],
+  ["Omas gegen Rechts: Botschafter für Demokratie und Toleranz 2025 (bpb)", "https://www.bpb.de/veranstaltungen/reihen/festakt-grundgesetz/562239/der-omas-gegen-rechts-deutschland-e-v/"],
+  ["Omas gegen Rechts: Alt, laut und mutig (dpa, t-online)", "https://www.t-online.de/nachrichten/deutschland/id_100340278/alt-laut-und-mutig-omas-gegen-rechts-werden-sichtbarer.html"],
+  ["MENTOR – Die Leselernhelfer (Betzold)", "https://betzold.de/blog/mentor-leselernhelfer"],
+  ["Ehrenamtlich aktiv beim NABU", "https://www.nabu.de/aktiv-werden/engagieren/ehrenamtlich-aktiv-beim-nabu"],
+  ["CORRECTIV.Faktenforum: über 2.500 Registrierte", "https://correctiv.org/?p=264741"],
+  ["Mentorenprogramme fördern die Integration von Geflüchteten (DIW)", "https://www.diw.de/de/diw_01.c.805810.de/publikationen/wochenberichte/2020_49_1/mentorenprogramme_foerdern_die_integration_von_gefluechteten.html"],
+  ["Start with a Friend: ca. 5 Stunden im Monat (ehrensache.jetzt)", "https://ehrensache.jetzt/generate-pdf?id=4406"],
   ["Siegmund zum Ministerpräsidenten gewählt (ZDFheute)", "https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html"],
   ["Aktiv im ADFC: Arbeitsgruppen, Tourenleitung, Ordner:innen (ADFC Berlin)", "https://berlin.adfc.de/fileadmin/Gliederungen/Pedale/berlin/Flyer_Aktiv_im_ADFC_148x210__A5_ohne_Beschnitt__110225-1.pdf"],
   ["Mitmachen beim ADFC: Codierung, Tourguide-Seminar (ADFC Ratingen)", "https://mettmann.adfc.de/fileadmin/Gliederungen/Pedale/ratingen/allgemeine_PDF_Dateien/Aktivitaetenabfrage.pdf"],
@@ -576,7 +662,7 @@ function ergebnis() {
   FRAGEN.forEach((f, n) => { for (const [k, w] of Object.entries(f.w)) p[k] += w * (antworten[n] ?? 0); });
 
   // Wer Zeit hat, bekommt nur Organisationen, die wirklich Ehrenamtliche suchen
-  let kandidaten = STANDARD.filter(k => zeit === "kaum" || ORGS[k].ehrenamt);
+  let kandidaten = STANDARD.filter(k => zeit === "kaum" || ORGS[k].ehrenamt || (ORGS[k].fachlich && p[k] >= 3));
   kandidaten.sort((a, b) => (p[b] - p[a]) || (STANDARD.indexOf(a) - STANDARD.indexOf(b)));
   const [top, ...rest] = kandidaten;
   ergebnisKey = top;
@@ -594,7 +680,7 @@ function ergebnis() {
   $("res-name").textContent = o.ico + " " + o.name;
   $("res-thema").textContent = o.thema;
   $("res-rolle").textContent = o.ehrenamt || o.fachlich || "Mit einer Mitgliedschaft oder regelmäßigen Spende sicherst du ihre Arbeit.";
-  $("res-link").href = o.web;
+  $("res-link").href = o.web || o.link;
 
   const alts = $("alts");
   alts.innerHTML = "";
@@ -644,8 +730,8 @@ function waehle(key) {
   const o = ORGS[key];
   $("art-org").textContent = o.name;
   const btn = $("btn-ehrenamt");
-  btn.disabled = !o.ehrenamt;
-  $("art-ehrenamt-desc").textContent = o.ehrenamt || "Hier arbeiten vor allem Fachleute. Ehrenamtliche Mitarbeit ist kaum vorgesehen.";
+  btn.disabled = !o.ehrenamt && !o.fachlich;
+  $("art-ehrenamt-desc").textContent = o.ehrenamt || (o.fachlich ? "Kein klassisches Ehrenamt, aber du kannst dein Fachwissen inhaltlich einbringen." : "Hier arbeiten vor allem Fachleute. Ehrenamtliche Mitarbeit ist kaum vorgesehen.");
   const hinweis = $("art-hinweis");
   if (!o.ehrenamt) {
     hinweis.style.display = "block";
@@ -659,20 +745,25 @@ function setArt(a) {
   $("mail-titel").textContent = a === "mitglied" ? `Unterstützen: ${o.kurz}` : `Mithelfen bei ${o.kurz}`;
   $("ehrenamt-felder").style.display = a === "ehrenamt" ? "block" : "none";
   // Stärken aus dem Quiz vorausfüllen
-  const staerken = FRAGEN.filter((f, n) => antworten[n] === 1).map(f => f.kurz);
-  if (staerken.length && !$("f-kann").value) $("f-kann").value = staerken.join(", ");
-  $("mail-an").textContent = o.email;
+  const staerken = FRAGEN.filter((f, n) => antworten[n] === 1 && f.w[gewaehlt]).map(f => f.kurz);
+  $("f-kann").value = staerken.join(", ");
+  $("mail-an").textContent = o.email || "";
+  const nurLink = !o.email;
+  $("mail-empf").style.display = nurLink ? "none" : "block";
+  $("link-box").style.display = nurLink ? "block" : "none";
+  $("btn-senden").textContent = nurLink ? (o.linkText || "Zur Website") + " ↗" : "E-Mail vorbereiten ✉️";
+  if (nurLink) $("link-text").value = baueText().body;
+  ["f-name","f-ort","f-kann"].forEach(id => $(id).oninput = () => { if (nurLink) $("link-text").value = baueText().body; });
   go("s-mail");
 }
 
 /* ================= E-Mail ================= */
-function sendeMail() {
+function baueText() {
   const o = ORGS[gewaehlt];
   const name = $("f-name").value.trim();
   const ort = $("f-ort").value.trim();
   const kann = $("f-kann").value.trim();
   let betreff, body = "Hallo liebes Team,\n\n";
-
   if (art === "mitglied") {
     betreff = "Ich möchte euch unterstützen";
     body += "ich habe von eurer Arbeit erfahren und möchte sie gern dauerhaft unterstützen, zum Beispiel als Mitglied oder Fördermitglied.\n\n" +
@@ -683,15 +774,26 @@ function sendeMail() {
     if (zeit === "ab") body += "Zeitlich passt mir am besten, ab und zu bei einzelnen Aktionen dabei zu sein.\n";
     if (zeit === "regel") body += "Ich kann mir vorstellen, regelmäßig ein paar Stunden im Monat mitzumachen.\n";
     if (kann) body += `Was ich gern mache oder gut kann: ${kann}.\n`;
-    if (ort) body += o.lokal
+    if (ort) body += (o.lokal && o.email)
       ? `Ich wohne in ${ort}. Könnt ihr mich an die Gruppe vor Ort weiterleiten?\n`
-      : `Ich wohne in ${ort}. Gibt es dort etwas oder kann ich online helfen?\n`;
+      : `Ich wohne in ${ort}.\n`;
     body += "\nWas wäre ein guter Einstieg für mich?\n\n";
   }
   body += "Viele Grüße";
   const unterschrift = [name, (art === "mitglied" && ort) ? `aus ${ort}` : ""].filter(Boolean).join(" ");
   if (unterschrift) body += "\n" + unterschrift;
+  return { betreff, body };
+}
 
+function sendeMail() {
+  const o = ORGS[gewaehlt];
+  const { betreff, body } = baueText();
+  if (!o.email) {
+    window.open(o.link, "_blank", "noopener");
+    $("fertig-mail").textContent = o.link.replace(/^https?:\/\//, "");
+    setTimeout(() => go("s-fertig"), 400);
+    return;
+  }
   $("fertig-mail").textContent = o.email;
   window.location.href = `mailto:${o.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(body)}`;
   setTimeout(() => go("s-fertig"), 700);
@@ -699,7 +801,7 @@ function sendeMail() {
 
 /* ================= Teilen ================= */
 function teilen() {
-  const data = { title: "projekt8dezember", text: "Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in zwei Minuten heraus, wo du gebraucht wirst.", url: location.href.split("#")[0] };
+  const data = { title: "projekt8dezember", text: "Was wäre die Welt ohne all die Menschen, die Gutes tun? Finde in drei Minuten heraus, wo du gebraucht wirst.", url: location.href.split("#")[0] };
   if (navigator.share) { navigator.share(data).catch(() => {}); }
   else if (navigator.clipboard) {
     navigator.clipboard.writeText(data.url).then(() => {
